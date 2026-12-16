@@ -2,8 +2,7 @@ import { isArray } from "../../utils/isArray";
 import { isBlank } from "../../utils/isBlank";
 import { isString } from "../../utils/isString";
 
-
-type ElementType = Element | string | NodeList | Document | Element[]| null | undefined;
+type ElementType = Element | string | NodeList | Document | Element[] | null | undefined;
 
 /** DOM 노드(다른 문서·iframe 의 노드 포함)인지 검사합니다. */
 function isNode(value: unknown): value is Node {
@@ -14,17 +13,16 @@ function isNode(value: unknown): value is Node {
  * DOM 셀럭터 리스트 반환. 배열은 노드가 아닌 항목(null, undefined 등)을 제외한 새 배열을 반환합니다.
  *
  * @export
- * @param {(Element | string | NodeList | Document | Element[])} el 
- * @returns {Node[]} 
+ * @param {(Element | string | NodeList | Document | Element[])} el
+ * @returns {Node[]}
  */
 export function $querySelectorList(el: ElementType): Node[] {
-
-  if(isBlank(el)){
+  if (isBlank(el)) {
     return [];
   }
 
   if (isString(el)) {
-    return Array.from(document.querySelectorAll(el))
+    return Array.from(document.querySelectorAll(el));
   }
 
   if (isArray(el)) {
@@ -38,20 +36,19 @@ export function $querySelectorList(el: ElementType): Node[] {
   if (el instanceof Element) {
     return [el];
   }
-  
+
   if (el instanceof NodeList) {
-    return Array.from(el)
+    return Array.from(el);
   }
-  
+
   return [];
 }
 
 /**
  * 첫 번째 Element 또는 Document 를 반환합니다. 대상이 없으면(빈 배열·빈 NodeList 포함) null 입니다.
  */
-export function $querySelector(el: ElementType): Document|Element|null {
-
-  if(isBlank(el)){
+export function $querySelector(el: ElementType): Document | Element | null {
+  if (isBlank(el)) {
     return null;
   }
 
@@ -64,18 +61,16 @@ export function $querySelector(el: ElementType): Document|Element|null {
   }
 
   if (isString(el)) {
-    return document.querySelector(el)
+    return document.querySelector(el);
   }
 
   if (isArray(el) || el instanceof NodeList) {
     // Element 가 아닌 노드(텍스트 등)와 null 은 건너뛰고 첫 Element/Document 를 반환한다
-    return ($querySelectorList(el).find(node => node.nodeType === 1 || node.nodeType === 9) as Element | Document | undefined) ?? null;
+    return ($querySelectorList(el).find((node) => node.nodeType === 1 || node.nodeType === 9) as Element | Document | undefined) ?? null;
   }
 
   return null;
-  
 }
-
 
 /**
  * 주어진 요소의 위치 및 크기를 반환합니다.
@@ -86,7 +81,7 @@ export function $querySelector(el: ElementType): Document|Element|null {
  */
 export function getElementRect(
   el: Element,
-  includeScroll: boolean = false
+  includeScroll: boolean = false,
 ): {
   top: number;
   left: number;
@@ -113,12 +108,11 @@ export function getElementRect(
   };
 }
 
-
 /**
  *
  * @export
- * @param {ElementType} el 
- * @param {(Element | string)} renderElements 
+ * @param {ElementType} el
+ * @param {(Element | string)} renderElements
  */
 export function before(el: ElementType, renderElements: Element | string) {
   insertAdjacentHTML($querySelectorList(el), "beforebegin", renderElements);
@@ -149,7 +143,7 @@ function canInsert(el: Node, insertPosition: InsertPosition): boolean {
 }
 
 function insertAdjacentHTML(elements: Node[], insertPosition: InsertPosition, renderElements: Element | string) {
-  const targets = elements.filter(el => canInsert(el, insertPosition));
+  const targets = elements.filter((el) => canInsert(el, insertPosition));
   if (isString(renderElements)) {
     targets.forEach((el) => {
       (el as Element).insertAdjacentHTML(insertPosition, renderElements);

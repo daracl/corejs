@@ -3,7 +3,7 @@ import { objectDeepMerge } from "../../src/utils/deepMerge";
 describe("objectDeepMerge", () => {
   // 사용 예시
   const obj1 = { name: "daracl", age: 30 };
-  const obj2 = { age: 31, gender: "male", name:"ytkim" };
+  const obj2 = { age: 31, gender: "male", name: "ytkim" };
   const obj3 = { city: "seoul" };
   const arr1 = { arr: [1, 2, 3] };
   const arr2 = { arr: [1, 4, 5] };
@@ -36,7 +36,7 @@ describe("objectDeepMerge", () => {
   });
 
   it("exclude test", () => {
-    expect(objectDeepMerge(obj1, obj2, {_excludeKeys:["name"]})).toEqual({ name: "daracl", age: 31, gender: "male" });
+    expect(objectDeepMerge(obj1, obj2, { _excludeKeys: ["name"] })).toEqual({ name: "daracl", age: 31, gender: "male" });
   });
 });
 
@@ -123,7 +123,7 @@ describe("objectDeepMerge _arrays option", () => {
     const result = objectDeepMerge(
       { keep: [1], list: [{ secret: 1 }] },
       { keep: [], list: [{ secret: 2, value: 3 }] },
-      { _excludeKeys: ["keep", "secret"], _arrays: "replace" }
+      { _excludeKeys: ["keep", "secret"], _arrays: "replace" },
     );
     expect(result).toEqual({ keep: [1], list: [{ value: 3 }] });
   });

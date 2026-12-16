@@ -18,7 +18,9 @@ function emitDeclarations(directory) {
     const args = [require.resolve('typescript/bin/tsc'), '--project', 'tsconfig-build.json', '--emitDeclarationOnly'];
     if (directory) args.push('--declarationDir', resolve(directory, 'types'), '--outDir', resolve(directory, 'types'));
     const child = spawn(process.execPath, args, {
-      cwd: root, stdio: 'inherit', shell: false,
+      cwd: root,
+      stdio: 'inherit',
+      shell: false,
     });
     child.once('error', reject);
     child.once('exit', (code, signal) => {
@@ -34,12 +36,16 @@ async function emitBundles(directory) {
     for (const [createConfig, format] of [[esConfig, 'es-cjs'], [umdConfig, 'umd']]) {
       const config = createConfig({ command: 'build', mode });
       await viteBuild({
-        ...config, root, configFile: false, mode,
+        ...config,
+        root,
+        configFile: false,
+        mode,
         build: {
           ...config.build,
           ...(directory ? { outDir: resolve(directory, `${format}-${mode}`) } : {}),
           // 시작할 때 한 번 정리하고, HTML은 마지막에 한 번만 복사합니다.
-          emptyOutDir: false, copyPublicDir: false,
+          emptyOutDir: false,
+          copyPublicDir: false,
         },
       });
     }
@@ -48,17 +54,15 @@ async function emitBundles(directory) {
 }
 
 async function emitUtils(directory) {
-  await viteBuild({ ...utilsConfig, root, configFile: false, mode: 'production',
-    build: { ...utilsConfig.build, ...(directory ? { outDir: resolve(directory, 'utils') } : {}) },
-  });
+  await viteBuild({ ...utilsConfig, root, configFile: false, mode: 'production', build: { ...utilsConfig.build, ...(directory ? { outDir: resolve(directory, 'utils') } : {}) } });
 }
 
 // 실패해도 나머지 출력 작업이 끝난 후 종료합니다.
 export async function buildOutputs(directory) {
   const startedAt = performance.now();
   const results = await Promise.allSettled([emitDeclarations(directory), emitBundles(directory), emitUtils(directory)]);
-  const errors = results.filter(result => result.status === 'rejected').map(result => result.reason);
-  if (errors.length) throw new AggregateError(errors, errors.map(error => error.message).join('\n'));
+  const errors = results.filter((result) => result.status === 'rejected').map((result) => result.reason);
+  if (errors.length) throw new AggregateError(errors, errors.map((error) => error.message).join('\n'));
   console.log(`선언·번들 생성 완료: ${((performance.now() - startedAt) / 1000).toFixed(2)}초`);
 }
 
@@ -78,5 +82,5 @@ export async function buildProject() {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.length !== 2) throw new Error('추가 인자를 지원하지 않습니다.');
-  buildProject().catch(error => { console.error(error.message); process.exitCode = 1; });
+  buildProject().catch((error) => { console.error(error.message); process.exitCode = 1; });
 }

@@ -19,7 +19,7 @@ function mergeSource(target: any, source: any, excludeKeys: Set<string>, replace
     if (isArray(value)) {
       // 배열 교체 모드는 기존 배열과 합치지 않고 중복 제거 없이 새 배열로 복사합니다.
       result = replaceArrays || !isArray(current) ? [] : current;
-      tasks.push(() => (replaceArrays ? value.forEach(item => result.push(copy(item))) : mergeArray(result, value)));
+      tasks.push(() => (replaceArrays ? value.forEach((item) => result.push(copy(item))) : mergeArray(result, value)));
     } else if (isPlainObject(value)) {
       result = isPlainObject(current) ? current : Object.create(Object.getPrototypeOf(value));
       tasks.push(() => mergeObject(result, value));
@@ -33,7 +33,7 @@ function mergeSource(target: any, source: any, excludeKeys: Set<string>, replace
       tasks.push(() => value.forEach((item, key) => result.set(copy(key), copy(item))));
     } else if (value instanceof Set) {
       result = new Set();
-      tasks.push(() => value.forEach(item => result.add(copy(item))));
+      tasks.push(() => value.forEach((item) => result.add(copy(item))));
     } else {
       // DOM·AbortSignal·사용자 클래스 등은 내부 구조를 추측하지 않고 참조를 유지합니다.
       return value;
@@ -122,7 +122,7 @@ export function objectDeepMerge(...values: any[]): any {
 
   let excludeKeys = new Set<string>();
   let replaceArrays = false;
-  let sources = values; 
+  let sources = values;
   const last = values[values.length - 1];
   const hasExcludeKeys = isPlainObject(last) && hasOwn(last, "_excludeKeys") && isArray(last._excludeKeys);
   const hasArrayMode = isPlainObject(last) && hasOwn(last, "_arrays") && (last._arrays === "replace" || last._arrays === "merge");
@@ -131,8 +131,8 @@ export function objectDeepMerge(...values: any[]): any {
     replaceArrays = hasArrayMode && last._arrays === "replace";
     sources = values.slice(0, -1);
   }
-  
-  let result = {};
+
+  const result = {};
 
   for (let index = 0; index < sources.length; index++) {
     const value = sources[index];
@@ -144,17 +144,16 @@ export function objectDeepMerge(...values: any[]): any {
   return result;
 }
 
-
 /** 배열들을 깊게 복사하여 합칩니다. 원시 값은 중복 제거하고 NaN·객체 요소는 보존합니다. 일반 객체의 __proto__·constructor·prototype은 제외합니다. */
 export function arrayDeepMerge(...values: any[]): any {
   if (values.length < 1) {
     return values;
   }
-  
-  let source:any[] = [];
-  let excludeKeys = new Set<string>();
-  
-  for (let value of values) {
+
+  const source: any[] = [];
+  const excludeKeys = new Set<string>();
+
+  for (const value of values) {
     if (!isArray(value)) continue;
     mergeSource(source, value, excludeKeys);
   }

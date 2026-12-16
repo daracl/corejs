@@ -24,7 +24,7 @@ describe("진행 중 Ajax 요청과 공유 Loading", () => {
     document.body.innerHTML = "";
   });
 
-  it.each([0, 1])("동일 URL 요청을 구분하고 %s번째 요청이 먼저 끝나도 화면을 유지한다", async first => {
+  it.each([0, 1])("동일 URL 요청을 구분하고 %s번째 요청이 먼저 끝나도 화면을 유지한다", async (first) => {
     const pending = [deferred<ReturnType<typeof response>>(), deferred<ReturnType<typeof response>>()];
     global.fetch = jest.fn().mockReturnValueOnce(pending[0].promise).mockReturnValueOnce(pending[1].promise);
     const ajax = Ajax.create({ baseUrl: "/api", fetchMode: "fetch", loaderContainer: "#target", loaderOption: { enableRequestCount: true } });
@@ -150,7 +150,7 @@ describe("진행 중 Ajax 요청과 공유 Loading", () => {
     })) as typeof fetch;
     const ajax = new Ajax({ fetchMode: "fetch", enableDefaultLoader: true, loaderOption: { enableRequestCount: true, enableCancelButton: true } });
     const requests = [ajax.get("/a"), ajax.get("/b")];
-    const assertions = requests.map(request => expect(request).rejects.toMatchObject({ type: "abort" }));
+    const assertions = requests.map((request) => expect(request).rejects.toMatchObject({ type: "abort" }));
     document.querySelector<HTMLButtonElement>(".daracl-cl-btn")!.click();
     await Promise.all(assertions);
     expect(ajax.pendingRequests.size).toBe(0);
@@ -159,7 +159,7 @@ describe("진행 중 Ajax 요청과 공유 Loading", () => {
 
   it("XHR에서도 겹친 요청을 추적하고 마지막 완료 시 화면을 닫는다", async () => {
     const instances: XMLHttpRequest[] = [];
-    jest.spyOn(XMLHttpRequest.prototype, "open").mockImplementation(function(this: XMLHttpRequest) { instances.push(this); });
+    jest.spyOn(XMLHttpRequest.prototype, "open").mockImplementation(function (this: XMLHttpRequest) { instances.push(this); });
     jest.spyOn(XMLHttpRequest.prototype, "setRequestHeader").mockImplementation(() => {});
     jest.spyOn(XMLHttpRequest.prototype, "getAllResponseHeaders").mockReturnValue("");
     jest.spyOn(XMLHttpRequest.prototype, "send").mockImplementation(() => {});

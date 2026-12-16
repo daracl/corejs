@@ -1,6 +1,6 @@
 /** 상대 URL 해석에 쓸 기준 URL 입니다. 문서가 없는 환경에서는 임시 기준을 사용합니다. */
 function baseUrl(): string {
-    return typeof document !== "undefined" && document.baseURI ? document.baseURI : "http://localhost/";
+  return typeof document !== "undefined" && document.baseURI ? document.baseURI : "http://localhost/";
 }
 
 /**
@@ -15,22 +15,22 @@ function baseUrl(): string {
  * @returns 파라미터(key:값[]) 객체
  */
 export function getURLParams(checkUrl: string): any {
-    // URL 객체 생성 (브라우저 URL API 사용). 상대 URL 은 현재 문서 기준으로 해석한다
-    const url = new URL(checkUrl, baseUrl());
+  // URL 객체 생성 (브라우저 URL API 사용). 상대 URL 은 현재 문서 기준으로 해석한다
+  const url = new URL(checkUrl, baseUrl());
 
-    // 반환할 파라미터 객체
-    const params = {} as any;
-    
-    // URLSearchParams 의 key 목록을 순회
-    for (const [key, value] of url.searchParams) {
-        if (Object.prototype.hasOwnProperty.call(params, key)) {
-            params[key].push(value);
-        } else {
-            Object.defineProperty(params, key, { value: [value], enumerable: true, configurable: true, writable: true });
-        }
+  // 반환할 파라미터 객체
+  const params = {} as any;
+
+  // URLSearchParams 의 key 목록을 순회
+  for (const [key, value] of url.searchParams) {
+    if (Object.prototype.hasOwnProperty.call(params, key)) {
+      params[key].push(value);
+    } else {
+      Object.defineProperty(params, key, { value: [value], enumerable: true, configurable: true, writable: true });
     }
+  }
 
-    return params;
+  return params;
 }
 
 /**
@@ -46,9 +46,9 @@ export function getURLParams(checkUrl: string): any {
  * @returns 파라미터 값(string) 또는 존재하지 않을 경우 null
  */
 export function getURLParam(checkUrl: string, paramKey: string): any {
-    // URL 객체 생성. 상대 URL 은 현재 문서 기준으로 해석한다
-    const url = new URL(checkUrl, baseUrl());
+  // URL 객체 생성. 상대 URL 은 현재 문서 기준으로 해석한다
+  const url = new URL(checkUrl, baseUrl());
 
-    // 단일 파라미터 값 반환 (없으면 null)
-    return url.searchParams.get(paramKey);
+  // 단일 파라미터 값 반환 (없으면 null)
+  return url.searchParams.get(paramKey);
 }

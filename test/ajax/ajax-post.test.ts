@@ -1,14 +1,13 @@
-import { setupTestEnvironment, getAjaxInstance } from "./test-setup";
+import { getAjaxInstance, setupTestEnvironment } from "./test-setup";
 
 setupTestEnvironment(); // beforeAll / afterAll 자동 적용
 
 describe("Ajax POST Tests", () => {
-
   it("should POST JSON data and return posted data", async () => {
     const ajax = getAjaxInstance();
     const payload = { title: "Test Item", description: "Test Description" };
     const res = await ajax.post("/api/item", { data: payload });
-    
+
     expect(res.status).toBe(201);
     expect(res.data).toEqual(payload);
   });
@@ -16,7 +15,7 @@ describe("Ajax POST Tests", () => {
   it("should handle POST with empty body", async () => {
     const ajax = getAjaxInstance();
     const res = await ajax.post("/api/item", { data: {} });
-    
+
     expect(res.status).toBe(201);
     expect(res.data).toBeDefined();
   });
@@ -61,7 +60,7 @@ describe("Ajax POST Tests", () => {
   it("should set custom headers for POST", async () => {
     const ajax = getAjaxInstance();
     const payload = { test: "data" };
-    
+
     const res = await ajax.post("/api/item", {
       data: payload,
       headers: { "X-Custom-Header": "test-value" },

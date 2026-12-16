@@ -22,7 +22,10 @@
 
 ## 코드·설정
 
-- 기존 파일의 인접 코드 스타일과 줄바꿈을 유지한다. `.prettierrc`는 512자·들여쓰기 4·작은따옴표·세미콜론 없음이며 package.json의 prettier 설정 및 실제 코드와 차이가 있다. 이 차이를 일괄 정리하지 않는다.
+- 패키지 매니저는 pnpm 이다(`packageManager`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`). `npm install` / `yarn` 을 쓰지 않는다. npm 은 패키징 검증(`scripts/package-smoke.mjs`)과 배포에만 쓴다.
+- 포맷과 lint 는 ESLint + Stylelint 가 맡는다(`eslint.config.mjs`, `stylelint.config.mjs`, 공통 규칙은 `@daracl/lint-config`). `src` · `test` · `api` 는 2칸 · 큰따옴표 · 세미콜론, 설정 파일과 `scripts/` 는 작은따옴표다. 고친 뒤 `pnpm lint:fix` 로 맞춘다. Prettier 는 쓰지 않는다(`.prettierrc` 는 남아 있지만 적용되지 않는다). 줄바꿈은 기존 파일의 것을 유지한다.
+- jest 의 `/** @jest-environment node */` 지시문은 파일 첫 줄에 있어야 동작한다. import 정렬 뒤에도 첫 줄인지 확인한다.
+- `src` 의 기존 `==` / `!=`, 안 쓰는 변수 등은 `warn` 으로 낮춰 두었다(`eslint.config.mjs` 마지막 블록). 요청 없이 일괄 정리하지 않는다.
 - 새 런타임 코드는 TypeScript, 하네스·빌드 스크립트는 `.mjs`를 사용한다. 새 공개 함수에는 JSDoc을 작성하고 named export·타입 전용 export를 우선한다.
 - 새 코드에 var, 타입 검사 우회 주석을 추가하지 않는다. 기존 strict 설정을 유지한다.
 - `@/` → src, `@t/` → src/types 별칭은 TypeScript·Vite·Jest에서 함께 확인한다.
@@ -39,7 +42,7 @@
 - 전체 검증: `node scripts/harness.mjs verify`
 - 하네스 산출물 정리: `node scripts/harness.mjs prune [--keep=N]`
 
-하네스는 현재 Node 실행 파일로 설치된 도구를 직접 호출한다. 의존성이 없으면 설치하지 않고 실패한다. 일반 `npm run build`는 dist를 정리하므로 검증에는 하네스를 사용한다. 산출물은 `test-results/`(Git 무시)에 남는다. 하네스 `build`·`verify`와 `npm run test:package`는 시작할 때 7일이 지난 산출물을 자동으로 정리한다(`DARACL_RESULTS_RETENTION_DAYS`로 기간 변경, `0` 또는 `off`로 끔). 수동 정리는 `npm run clean:results`(기간 초과분), `npm run clean:results:all`(전체), `node scripts/clean-results.mjs --dry-run`(대상 확인)을 쓴다. `test-results/uploads`와 docs가 근거로 인용하는 기록(`security-*`, `build-security.log`, `utils-*.log`, `reporter-fix.log`, `build-performance-*`, `grid-core-integration`)은 건드리지 않는다. `harness prune [--keep=N]`은 `harness/run-*`만 개수 기준으로 정리한다. 이는 배포 패키징 검증을 대신하지 않는다.
+하네스는 현재 Node 실행 파일로 설치된 도구를 직접 호출한다. 의존성이 없으면 설치하지 않고 실패한다. 일반 `pnpm run build`는 dist를 정리하므로 검증에는 하네스를 사용한다. 산출물은 `test-results/`(Git 무시)에 남는다. 하네스 `build`·`verify`와 `pnpm run test:package`는 시작할 때 7일이 지난 산출물을 자동으로 정리한다(`DARACL_RESULTS_RETENTION_DAYS`로 기간 변경, `0` 또는 `off`로 끔). 수동 정리는 `pnpm run clean:results`(기간 초과분), `pnpm run clean:results:all`(전체), `node scripts/clean-results.mjs --dry-run`(대상 확인)을 쓴다. `test-results/uploads`와 docs가 근거로 인용하는 기록(`security-*`, `build-security.log`, `utils-*.log`, `reporter-fix.log`, `build-performance-*`, `grid-core-integration`)은 건드리지 않는다. `harness prune [--keep=N]`은 `harness/run-*`만 개수 기준으로 정리한다. 이는 배포 패키징 검증을 대신하지 않는다.
 
 Jest는 jsdom + ts-jest를 사용한다. `tsconfig.test.json`을 유지한다. Ajax 통합 진입점이 개별 테스트를 import하므로 전체 실행에서 `test/ajax/ajax-.*.test.ts` 중복 수집을 제외하고 직렬 실행한다. 외부 네트워크 대신 mock 또는 로컬 테스트 서버를 사용하며 전역 mock·타이머·DOM을 정리한다. SCSS 검증은 Jest jsdom 안이 아닌 별도 Node 프로세스에서 수행한다.
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { commonConfig, createAssetFileNames } from '../vite.common.mjs';
 

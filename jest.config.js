@@ -20,19 +20,19 @@ try {
 
 module.exports = {
   // 검증 산출물이나 외부 프로젝트 복사본을 테스트로 수집하지 않습니다.
-  roots: ["<rootDir>/test"],
+  roots: ['<rootDir>/test'],
   verbose: true,
-  testEnvironment: "jest-environment-jsdom",
-  preset: "ts-jest",
+  testEnvironment: 'jest-environment-jsdom',
+  preset: 'ts-jest',
   moduleNameMapper: {
-    "^@/(.*)$": "<rootDir>/src/$1",
-    "^@t/(.*)$": "<rootDir>/src/types/$1",
+    '^@/(.*)$': '<rootDir>/src/$1',
+    '^@t/(.*)$': '<rootDir>/src/types/$1',
   },
-  moduleFileExtensions: ["js", "json", "jsx", "ts", "tsx", "json"],
-  testMatch: ["**/?(*.)+(spec|test).ts"],
+  moduleFileExtensions: ['js', 'json', 'jsx', 'ts', 'tsx', 'json'],
+  testMatch: ['**/?(*.)+(spec|test).ts'],
   transform: {
-    "^.+\\.(ts|tsx|js|jsx)$": ["ts-jest", { tsconfig: "./tsconfig.test.json" }],
+    '^.+\\.(ts|tsx|js|jsx)$': ['ts-jest', { tsconfig: './tsconfig.test.json' }],
   },
-  testPathIgnorePatterns: ["/node_modules/"],
+  testPathIgnorePatterns: ['/node_modules/'],
   reporters,
 };

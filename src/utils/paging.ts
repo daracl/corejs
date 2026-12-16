@@ -1,8 +1,16 @@
-export interface PagingParam { page?: number; totalCount?: number; pageSize?: number; unitPage?: number; }
+export interface PagingParam { page?: number; totalCount?: number; pageSize?: number; unitPage?: number }
 export interface PagingInfo {
-  page: number; unitPage: number; prePage: number; prePage_is: boolean;
-  nextPage: number; nextPage_is: boolean; currStartPage: number; currEndPage: number;
-  pageSize: number; totalCount: number; totalPages: number;
+  page: number;
+  unitPage: number;
+  prePage: number;
+  prePage_is: boolean;
+  nextPage: number;
+  nextPage_is: boolean;
+  currStartPage: number;
+  currEndPage: number;
+  pageSize: number;
+  totalCount: number;
+  totalPages: number;
 }
 
 /**
@@ -103,16 +111,16 @@ export const getPagingInfo = (totalCount: number, page: number, pageSize: number
   }
 
   return {
-    page: page,
-    unitPage: unitPage,
-    prePage: prePage,
-    prePage_is: prePage_is,
-    nextPage: nextPage,
-    nextPage_is: nextPage_is,
-    currStartPage: currStartPage,
-    currEndPage: currEndPage,
-    pageSize: pageSize,
-    totalCount: totalCount,
-    totalPages: totalPages,
+    page,
+    unitPage,
+    prePage,
+    prePage_is,
+    nextPage,
+    nextPage_is,
+    currStartPage,
+    currEndPage,
+    pageSize,
+    totalCount,
+    totalPages,
   };
 };

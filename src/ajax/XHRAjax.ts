@@ -1,18 +1,17 @@
-import { AjaxOptions, GlobalAjaxOptions } from "../types/web/AjaxOptions";
-import { isFormData, isObject , objectToQueryString } from "../utils";
+import type { AjaxOptions, GlobalAjaxOptions } from "../types/web/AjaxOptions";
 import { Loading } from "../Loading";
+import { isFormData, isObject, objectToQueryString } from "../utils";
 import { AjaxAbstract } from "./AjaxAbstract";
 import { AjaxError } from "./AjaxError";
 
 /**
  * XHRAjax 클래스
- * 
+ *
  * XHR 기반의 Ajax 요청을 처리하는 클래스입니다.
  */
 export class XHRAjax extends AjaxAbstract {
-  
   constructor(options: GlobalAjaxOptions) {
-     super(options);
+    super(options);
   }
 
   // beforeRequest 훅은 열린 xhr 을 받으므로 먼저 open 한 뒤 실행한다. 훅 이후 opts(url, params, data, headers, timeout 등)를 다시 읽어 요청에 반영한다.
@@ -46,7 +45,7 @@ export class XHRAjax extends AjaxAbstract {
         if (settled || xhr.readyState !== XMLHttpRequest.DONE || xhr.status === 0) return;
         if (!this.isSuccess(xhr.status, opts)) {
           // 바이너리로 받은 오류 응답은 responseText 가 없으므로 디코드해서 오류 본문을 보존한다
-          if (this.isBinaryType(opts.responseType)) this.binaryToText(xhr.response).then(text => fail("http", undefined, text));
+          if (this.isBinaryType(opts.responseType)) this.binaryToText(xhr.response).then((text) => fail("http", undefined, text));
           else fail("http");
           return;
         }
@@ -75,10 +74,10 @@ export class XHRAjax extends AjaxAbstract {
         loadingInstance.setContent(`${Math.min(100, Math.floor((ev.loaded / ev.total) * 100))}%`);
       };
       if ((opts.onUploadProgress || opts.showProgress) && xhr.upload) {
-        xhr.upload.onprogress = ev => { showProgress(ev, "upload"); opts.onUploadProgress?.({ xhr, ev }); };
+        xhr.upload.onprogress = (ev) => { showProgress(ev, "upload"); opts.onUploadProgress?.({ xhr, ev }); };
       }
       if (opts.onDownloadProgress || opts.showProgress) {
-        xhr.onprogress = ev => { showProgress(ev, "download"); opts.onDownloadProgress?.({ xhr, ev }); };
+        xhr.onprogress = (ev) => { showProgress(ev, "download"); opts.onDownloadProgress?.({ xhr, ev }); };
       }
 
       try {
@@ -170,7 +169,7 @@ export class XHRAjax extends AjaxAbstract {
     const headers = { ...requestHeaders };
     if (!isFormData) {
       // 본문이 없는 요청(GET/HEAD, data 없음)과 raw 본문(ArrayBuffer 등)에는 기본 Content-Type 을 붙이지 않는다. Fetch 와 같은 규칙이다.
-      if (!this.isBodylessMethod(method) && body != null && !this.isRawBody(body) && !Object.keys(headers).some(key => key.toLowerCase() === "content-type")) {
+      if (!this.isBodylessMethod(method) && body != null && !this.isRawBody(body) && !Object.keys(headers).some((key) => key.toLowerCase() === "content-type")) {
         headers["Content-Type"] = isObject(body) ? "application/json" : "application/x-www-form-urlencoded";
       }
       for (const key of Object.keys(headers)) {
@@ -184,13 +183,13 @@ export class XHRAjax extends AjaxAbstract {
       }
     }
   }
-  
+
   // 요청 준비를 처리합니다.
   private prepareRequest(opts: AjaxOptions, xhr: XMLHttpRequest) {
     let loadingInstance: Loading | null = null;
     const loaderSelector = opts.enableLoader === false ? null : opts.loaderContainer;
 
-    if (loaderSelector){
+    if (loaderSelector) {
       if (opts.loaderOption?.enableCancelButton) {
         const originalCallback = opts.loaderOption.callback;
         opts.loaderOption = { ...opts.loaderOption, callback: () => {
@@ -201,8 +200,6 @@ export class XHRAjax extends AjaxAbstract {
 
       loadingInstance = new Loading(loaderSelector, { ...opts.loaderOption, requestCount: 1 });
     }
-
-
 
     return { loadingInstance };
   }

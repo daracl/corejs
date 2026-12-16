@@ -1,9 +1,8 @@
-import { setupTestEnvironment, getAjaxInstance } from "./test-setup";
+import { getAjaxInstance, setupTestEnvironment } from "./test-setup";
 
 setupTestEnvironment(); // beforeAll / afterAll 자동 적용
 
 describe("Ajax GET Tests", () => {
-
   it("should return data array from /api/list", async () => {
     const ajax = getAjaxInstance();
     const res = await ajax.get("/api/list");

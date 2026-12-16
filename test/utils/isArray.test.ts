@@ -46,6 +46,6 @@ describe("isArray", () => {
   });
 
   it("(new Array check", () => {
-    expect(true).toBe(isArray(new Array()));
+    expect(true).toBe(isArray([]));
   });
 });

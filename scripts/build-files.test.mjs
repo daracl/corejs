@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { buildFiles } from './build-files.mjs';
 
 const results = resolve(dirname(fileURLToPath(import.meta.url)), '../test-results');
@@ -17,7 +17,7 @@ function fixture(t) {
   return { root, put };
 }
 
-test('선언 파일만 하위 디렉터리 구조를 유지해 복사한다', t => {
+test('선언 파일만 하위 디렉터리 구조를 유지해 복사한다', (t) => {
   const { root, put } = fixture(t);
   put('src/types/web/Options.d.ts', 'export interface Options {}');
   put('src/implementation.ts', 'export const value = 1;');
@@ -26,7 +26,7 @@ test('선언 파일만 하위 디렉터리 구조를 유지해 복사한다', t 
   assert.equal(existsSync(join(root, 'dist/implementation.ts')), false);
 });
 
-test('빌드 병합과 정리가 production 파일을 보존한다', t => {
+test('빌드 병합과 정리가 production 파일을 보존한다', (t) => {
   const { root, put } = fixture(t);
   put('dist/index.min.js', 'minified');
   put('dist/unmin/index.js', 'development');
@@ -40,7 +40,7 @@ test('빌드 병합과 정리가 production 파일을 보존한다', t => {
   assert.equal(readFileSync(join(root, 'dist/index.js'), 'utf8'), 'development');
 });
 
-test('출력 디렉터리 링크를 통한 복사와 삭제를 거부한다', t => {
+test('출력 디렉터리 링크를 통한 복사와 삭제를 거부한다', (t) => {
   const { root, put } = fixture(t);
   put('outside/keep.txt', 'keep');
   put('public/index.html', 'fixture');
@@ -51,7 +51,7 @@ test('출력 디렉터리 링크를 통한 복사와 삭제를 거부한다', t 
   assert.equal(readFileSync(join(root, 'outside/keep.txt'), 'utf8'), 'keep');
 });
 
-test('전체 출력 정리는 오래된 생성물만 지운다', t => {
+test('전체 출력 정리는 오래된 생성물만 지운다', (t) => {
   const { root, put } = fixture(t);
   put('dist/nested/stale.js', 'old output');
   put('src/keep.ts', 'source');

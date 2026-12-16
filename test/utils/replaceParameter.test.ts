@@ -8,7 +8,7 @@ describe("replaceParameter", () => {
       replaceParameter("aaa=#aaa#&bbb=#bbb#", {
         aaa: "aaaParameter",
         bbb: "111",
-      })
+      }),
     );
   });
 
@@ -17,7 +17,7 @@ describe("replaceParameter", () => {
       replaceParameter("aaa=#aaa#&bbb=#bbb#", {
         aaa: "aaaParameter",
         bbb: [1, 2, 3],
-      })
+      }),
     );
   });
 
@@ -27,7 +27,7 @@ describe("replaceParameter", () => {
         aaa: "aaaParameter",
         bbb: [1, 2, 3],
         ccc: { test: 11 },
-      })
+      }),
     );
   });
 });

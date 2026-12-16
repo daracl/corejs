@@ -1,18 +1,18 @@
-import { debounce } from "../../src/utils/debounce";
-import { addClass, removeClass, toggleClass, styleClassSplit, addStyleCss } from "../../src/common/dom/dom-style";
-import { hasClass, resolveScrollElement, isPrimaryPointer, isEsc, isMouseMoved } from "../../src/utils/dom";
-import { toObjectForm, getIn, setIn } from "../../src/utils/path";
-import { sanitizeHtml } from "../../src/utils/sanitizeHtml";
-import { trim, leftTrim, rightTrim, allTrim, matchCount, rightPad, capitalize, upperCase, lowerCase, xss, unXss, convertHtmlToText } from "../../src/utils/str";
-import { compareValues, formatDate, formatValue, computeSummary, calcSummary } from "../../src/utils/data";
-import { getPagingInfo } from "../../src/utils/paging";
-import { sameValue } from "../../src/utils/objectUtils";
-import { replaceParameter } from "../../src/utils/replaceParameter";
-import { renderTemplate, toDataAttribute, assertScope, addValueIfMissing, getHashCode, isSameValue, camelToKebab, camelToUnderscore } from "../../src/utils/stringUtils";
-import { writeClipboard, svgToDataURL, serializeSvg } from "../../src/utils/browser";
 import { AjaxError } from "../../src/ajax/AjaxError";
 import { XHRAjax } from "../../src/ajax/XHRAjax";
+import { addClass, addStyleCss, removeClass, styleClassSplit, toggleClass } from "../../src/common/dom/dom-style";
 import { EventManager } from "../../src/common/event";
+import { serializeSvg, svgToDataURL, writeClipboard } from "../../src/utils/browser";
+import { calcSummary, compareValues, computeSummary, formatDate, formatValue } from "../../src/utils/data";
+import { debounce } from "../../src/utils/debounce";
+import { hasClass, isEsc, isMouseMoved, isPrimaryPointer, resolveScrollElement } from "../../src/utils/dom";
+import { sameValue } from "../../src/utils/objectUtils";
+import { getPagingInfo } from "../../src/utils/paging";
+import { getIn, setIn, toObjectForm } from "../../src/utils/path";
+import { replaceParameter } from "../../src/utils/replaceParameter";
+import { sanitizeHtml } from "../../src/utils/sanitizeHtml";
+import { allTrim, capitalize, convertHtmlToText, leftTrim, lowerCase, matchCount, rightPad, rightTrim, trim, unXss, upperCase, xss } from "../../src/utils/str";
+import { addValueIfMissing, assertScope, camelToKebab, camelToUnderscore, getHashCode, isSameValue, renderTemplate, toDataAttribute } from "../../src/utils/stringUtils";
 
 describe("debounce", () => {
   beforeEach(() => jest.useFakeTimers());
@@ -160,9 +160,9 @@ describe("str / data / paging", () => {
 
   it("computeSummary·calcSummary", () => {
     const rows = [{ v: 1 }, { v: "x" }, { v: 5 }];
-    expect(["sum", "average", "min", "max", "count"].map(mode => computeSummary(rows, "v", mode as "sum"))).toEqual([6, 3, 1, 5, 3]);
+    expect(["sum", "average", "min", "max", "count"].map((mode) => computeSummary(rows, "v", mode as "sum"))).toEqual([6, 3, 1, 5, 3]);
     expect(computeSummary([{ v: "x" }], "v", "sum")).toBeNull();
-    expect(computeSummary(rows, "v", list => list.length * 10)).toBe(30);
+    expect(computeSummary(rows, "v", (list) => list.length * 10)).toBe(30);
     expect(calcSummary([{ v: 2 }, { v: 4 }], "avg", "v")).toBe(3);
     expect(calcSummary([], "bad", "v")).toBe("bad not valid");
     expect(calcSummary([], "sum", "v")).toBe("not valid");

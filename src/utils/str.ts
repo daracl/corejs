@@ -226,17 +226,17 @@ function pad(orginStr: any, size: number, ch: string, type: "l" | "r" = "l", cla
   // 공백만 있는 문자열은 값으로 보고 유지한다(null·undefined·빈 배열 등만 빈 값으로 처리)
   if (isEmpty(orginStr) && !(isString(orginStr) && orginStr.length > 0)) {
     str = "";
-  }else{
+  } else {
     str = isString(orginStr) ? orginStr : `${orginStr}`;
   }
 
   const strLength = str.length;
 
-   // 문자열이 padSize보다 길 때
+  // 문자열이 padSize보다 길 때
   if (strLength > size) {
     return clamp
       ? str.slice(0, size) // clamp=true → 뒤에서부터 l만큼 남김
-      : str;                         // clamp=false → 그대로
+      : str; // clamp=false → 그대로
   }
 
   const len = size - strLength;
@@ -253,18 +253,18 @@ function pad(orginStr: any, size: number, ch: string, type: "l" | "r" = "l", cla
  * @returns {string} 일반 텍스트
  */
 export function convertHtmlToText(html: string | null | undefined): string {
-  if (!html) return '';
+  if (!html) return "";
 
   return html
-    .replaceAll(/<br\s*\/?>/gi, '\n')
-    .replaceAll(/<\/(p|div|li|h[1-6])>/gi, '\n')
-    .replaceAll(/<[^>]*>/g, '')
-    .replaceAll('&nbsp;', ' ')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('&amp;', '&')
-    .replaceAll(/\n{3,}/g, '\n\n')
+    .replaceAll(/<br\s*\/?>/gi, "\n")
+    .replaceAll(/<\/(p|div|li|h[1-6])>/gi, "\n")
+    .replaceAll(/<[^>]*>/g, "")
+    .replaceAll("&nbsp;", " ")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&amp;", "&")
+    .replaceAll(/\n{3,}/g, "\n\n")
     .trim();
 }

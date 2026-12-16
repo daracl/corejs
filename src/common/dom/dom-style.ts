@@ -13,7 +13,6 @@ export const styleClassSplit = (styleClass: string) => {
   return styleClass.trim().split(/\s+/).filter(Boolean);
 };
 
-
 /**
  * add element css class
  *

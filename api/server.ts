@@ -1,10 +1,11 @@
-import express, { Request, Response, Express, ErrorRequestHandler } from "express";
-import multer from "multer";
-import path from "path";
-import fs from "fs";
+import type { ErrorRequestHandler, Express, Request, Response } from "express";
 import { randomUUID } from "crypto";
-import { items } from "./data/items";
+import fs from "fs";
+import path from "path";
 import cors from "cors";
+import express from "express";
+import multer from "multer";
+import { items } from "./data/items";
 
 const app: Express = express();
 
@@ -67,10 +68,14 @@ const upload = multer({
 
 // 개발 UI와 테스트 페이지에서 사용하는 출처만 허용합니다.
 const allowedOrigins = new Set([
-  "http://localhost:4171", "http://127.0.0.1:4171",
-  "http://localhost:5173", "http://127.0.0.1:5173",
-  "http://localhost:3000", "http://127.0.0.1:3000",
-  "http://localhost", "http://127.0.0.1",
+  "http://localhost:4171",
+  "http://127.0.0.1:4171",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+  "http://localhost",
+  "http://127.0.0.1",
 ]);
 app.use((req, res, next) => {
   if (req.headers.origin && !allowedOrigins.has(req.headers.origin)) {
@@ -89,13 +94,11 @@ app.use("/uploads", express.static(uploadDir));
  * 테스트용 사용자 정의 헤더만 응답에 반영합니다.
  */
 function mirrorHeaders(req: Request, res: Response) {
-  
   for (const [key, value] of Object.entries(req.headers)) {
     if (key.toLowerCase().startsWith("x-")) {
       res.setHeader(key, Array.isArray(value) ? value.join(", ") : value as string);
     }
   }
-  
 }
 
 // 항목을 저장하는 요청은 상한을 넘으면 거부합니다.
@@ -186,7 +189,7 @@ app.post("/api/upload", upload.single("file"), (req: Request, res: Response) => 
 // Multiple file upload endpoint
 app.post("/api/upload-multiple", upload.array("files", 10), (req: Request, res: Response) => {
   mirrorHeaders(req, res);
-  
+
   if (!req.files || req.files.length === 0) {
     return res.status(400).json({
       error: "No files uploaded",
@@ -215,7 +218,7 @@ app.post("/api/upload-multiple", upload.array("files", 10), (req: Request, res: 
 // Multiple file upload to /api/item endpoint (alternative)
 app.post("/api/item-multiple", upload.array("files", 10), (req: Request, res: Response) => {
   mirrorHeaders(req, res);
-  
+
   const formFields = req.body || {};
 
   if (!req.files || req.files.length === 0) {
@@ -256,7 +259,7 @@ app.get("/api/err500", async (req: Request, res: Response) => {
   await new Promise((resolve) => setTimeout(resolve, 3000));
   res.status(500).json({
     error: "Internal Server Error",
-    message: "Simulated 500 error for testing purposes"
+    message: "Simulated 500 error for testing purposes",
   });
 });
 
@@ -272,15 +275,15 @@ app.get("/api/header-value", (req: Request, res: Response) => {
 
   res.json({
     message: "Header and query parameters received",
-    queryParams: queryParams,
-    requestHeaders: requestHeaders,
+    queryParams,
+    requestHeaders,
   });
 });
 
 app.options("*", (req, res) => {
   res.status(404).json({
     error: "Not Found",
-    message: `Cannot OPTIONS ${req.originalUrl}`
+    message: `Cannot OPTIONS ${req.originalUrl}`,
   });
 });
 

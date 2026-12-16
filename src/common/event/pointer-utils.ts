@@ -8,11 +8,10 @@ export interface Position {
  *
  * @param e event
  */
-export function stopPreventCancel (e: Event): void {
+export function stopPreventCancel(e: Event): void {
   e.preventDefault();
   e.stopPropagation();
 };
-
 
 /**
  * event position
@@ -20,7 +19,7 @@ export function stopPreventCancel (e: Event): void {
  * @param e event
  * @returns
  */
-export function eventPosition (e: Event): Position {
+export function eventPosition(e: Event): Position {
   let evt;
   if (typeof TouchEvent !== "undefined" && e instanceof TouchEvent && (e.touches.length > 0 || e.changedTouches.length > 0)) {
     // touchend는 touches가 비어 있어 changedTouches를 사용합니다.

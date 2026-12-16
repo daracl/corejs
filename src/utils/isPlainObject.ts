@@ -13,7 +13,7 @@ export function isPlainObject(value: unknown): value is Record<string, unknown> 
   if (prototype === null || prototype === Object.prototype) return true;
   if (Object.getPrototypeOf(prototype) !== null) return false;
   const constructor = Object.getOwnPropertyDescriptor(prototype, "constructor")?.value;
-  return isFunction(constructor) &&
-    Object.getOwnPropertyDescriptor(constructor, "prototype")?.value === prototype &&
-    Function.prototype.toString.call(constructor) === Function.prototype.toString.call(Object);
+  return isFunction(constructor)
+    && Object.getOwnPropertyDescriptor(constructor, "prototype")?.value === prototype
+    && Function.prototype.toString.call(constructor) === Function.prototype.toString.call(Object);
 }

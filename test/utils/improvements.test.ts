@@ -1,6 +1,6 @@
-import { unXss, convertHtmlToText, matchCount, isNumeric, isEmpty, createHTMLElement } from "../../src/utils";
-import { eventPosition } from "../../src/common/event";
 import { append } from "../../src/common/dom";
+import { eventPosition } from "../../src/common/event";
+import { convertHtmlToText, createHTMLElement, isEmpty, isNumeric, matchCount, unXss } from "../../src/utils";
 
 describe("개선 사항 회귀 테스트", () => {
   it("unXss는 &amp;lt;를 이중 해제하지 않는다", () => {

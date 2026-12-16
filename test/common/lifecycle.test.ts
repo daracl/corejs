@@ -1,11 +1,11 @@
-import { EventManager } from "../../src/common/event/event-manager";
 import { addClass, removeClass, toggleClass } from "../../src/common/dom/dom-style";
+import { EventManager } from "../../src/common/event/event-manager";
 import { Loading } from "../../src/Loading";
 
 describe("DOM and event lifecycle", () => {
   afterEach(() => { document.body.innerHTML = ""; jest.useRealTimers(); });
 
-  it.each(["selector", "nodeList", "array"])("removes all capture listeners registered through %s", mode => {
+  it.each(["selector", "nodeList", "array"])("removes all capture listeners registered through %s", (mode) => {
     document.body.innerHTML = '<button class="target"></button><button class="target"></button>';
     const elements = document.querySelectorAll(".target");
     const input = mode === "selector" ? ".target" : mode === "array" ? Array.from(elements) : elements;
@@ -21,7 +21,7 @@ describe("DOM and event lifecycle", () => {
   });
 
   it("keeps event managers independent and handles delegated text targets", () => {
-    document.body.innerHTML = '<button>text</button>';
+    document.body.innerHTML = "<button>text</button>";
     const first = new EventManager();
     const second = new EventManager();
     const listener = jest.fn();

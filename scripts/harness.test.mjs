@@ -3,17 +3,16 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cli = resolve(root, 'scripts/harness.mjs');
 const { pruneArtifacts } = await import(pathToFileURL(cli).href);
 const hook = resolve(root, '.claude/hooks/style-check.mjs');
 const run = (args, options = {}) => spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8', ...options });
-const input = file => JSON.stringify({ tool_input: { file_path: file } });
+const input = (file) => JSON.stringify({ tool_input: { file_path: file } });
 
 test('프로젝트 밖의 cwd에서도 점검 JSON을 반환한다', () => {
   const result = run([cli, 'audit', '--json'], { cwd: dirname(root) });
@@ -87,7 +86,7 @@ test('prune 은 최근 N개의 run-* 만 남기고 다른 항목은 건드리지
 });
 
 test('prune 은 없는 폴더를 무시하고 잘못된 keep 과 추가 인자를 거부한다', () => {
-  assert.deepEqual(pruneArtifacts(join(tmpdir(), 'harness-prune-missing-' + Date.now()), 1), []);
+  assert.deepEqual(pruneArtifacts(join(tmpdir(), `harness-prune-missing-${Date.now()}`), 1), []);
   for (const keep of [0, -1, 1.5, Number.NaN]) assert.throws(() => pruneArtifacts(tmpdir(), keep), /1 이상의 정수/);
   for (const args of [['prune', '--keep=0'], ['prune', '--force'], ['prune', '--keep=2', '--force']]) {
     const result = run([cli, ...args]);

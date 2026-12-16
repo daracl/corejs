@@ -1,12 +1,12 @@
-import { isPlainObject } from "./isPlainObject";
-import { isBoolean } from "./typeChecks";
-import { isString } from "./isString";
 import { hasProperty } from "./hasProperty";
+import { isPlainObject } from "./isPlainObject";
+import { isString } from "./isString";
+import { isBoolean } from "./typeChecks";
 
 type PlainObject = Record<string, unknown>;
-export interface SetInOptions { toObject?: (value: unknown) => PlainObject; prune?: boolean; }
+export interface SetInOptions { toObject?: (value: unknown) => PlainObject; prune?: boolean }
 const copyObject = (value: unknown): PlainObject => isPlainObject(value) ? { ...value as PlainObject } : {};
-const isUnsafe = (path: readonly string[]): boolean => path.some(key => ["__proto__", "constructor", "prototype"].includes(key));
+const isUnsafe = (path: readonly string[]): boolean => path.some((key) => ["__proto__", "constructor", "prototype"].includes(key));
 
 /** boolean·문자열 축약 옵션을 객체로 바꾸고 객체는 얕게 복사합니다. */
 export function toObjectForm(value: unknown, stringKey?: string): PlainObject {
@@ -51,7 +51,7 @@ export function getIn(target: unknown, path: readonly string[], toObject?: (valu
 export function fieldsOf(rows: readonly unknown[] | null | undefined, limit = 100): string[] {
   const fields = new Set<string>();
   for (const row of (rows ?? []).slice(0, Math.max(0, limit))) {
-    if (isPlainObject(row)) Object.keys(row as object).forEach(key => fields.add(key));
+    if (isPlainObject(row)) Object.keys(row as object).forEach((key) => fields.add(key));
   }
   return [...fields];
 }

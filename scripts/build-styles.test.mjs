@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { compileStyleOutputs, staleStyles, writeStyles } from './build-styles.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 test('저장소의 style/*.css 는 daracl.scss 와 일치한다', () => {
-  assert.deepEqual(staleStyles(), [], 'npm run build 로 style/ 생성 파일을 갱신하세요.');
+  assert.deepEqual(staleStyles(), [], 'pnpm run build 로 style/ 생성 파일을 갱신하세요.');
 });
 
 test('생성 파일은 소스맵 참조를 갖고 소스맵이 절대 경로를 담지 않는다', () => {

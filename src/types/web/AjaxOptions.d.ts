@@ -1,6 +1,5 @@
-import { ajaxCallback, OptionCallback } from "../callbackFunction";
-import { LoadingOptions } from "../LoadingOptions";
-
+import type { ajaxCallback, OptionCallback } from "../callbackFunction";
+import type { LoadingOptions } from "../LoadingOptions";
 
 export interface GlobalAjaxOptions {
   baseUrl?: string;
@@ -36,8 +35,6 @@ export interface GlobalAjaxOptions {
   paramsSerializer?: (params: Record<string, unknown>) => string;
 
 }
-
-
 
 export interface AjaxOptions {
   /** External cancellation; never aborted by the library. 전역 signal 과 함께 지정하면 둘 중 하나만 취소돼도 요청이 취소된다. */

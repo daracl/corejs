@@ -1,6 +1,6 @@
-import { isPlainObject } from "../../src/utils/isPlainObject";
 import { deepCopy } from "../../src/utils/deepCopy";
 import { objectDeepMerge } from "../../src/utils/deepMerge";
+import { isPlainObject } from "../../src/utils/isPlainObject";
 import { cloneConfig, sameValue, toOptionObject } from "../../src/utils/objectUtils";
 import { getIn } from "../../src/utils/path";
 

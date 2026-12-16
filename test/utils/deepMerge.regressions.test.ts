@@ -1,4 +1,4 @@
-import { objectDeepMerge, arrayDeepMerge } from "../../src/utils/deepMerge";
+import { arrayDeepMerge, objectDeepMerge } from "../../src/utils/deepMerge";
 
 describe("깊은 병합의 안전성과 참조 처리", () => {
   it.each(["__proto__", "constructor", "prototype"])("%s 키는 첫 소스·후속 소스·배열 내부에서 읽지 않고 제외한다", (key) => {
@@ -145,6 +145,6 @@ describe("깊은 병합의 안전성과 참조 처리", () => {
     expect(arrayDeepMerge()).toEqual([]);
     expect(objectDeepMerge(null, undefined, 1)).toEqual({});
     expect(arrayDeepMerge(null, {}, [1, 2])).toEqual([1, 2]);
-    expect(objectDeepMerge([1, { a: 2 }])).toEqual({ "0": 1, "1": { a: 2 } });
+    expect(objectDeepMerge([1, { a: 2 }])).toEqual({ 0: 1, 1: { a: 2 } });
   });
 });

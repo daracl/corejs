@@ -1,6 +1,5 @@
 import { formatMessage } from "@/common/message/message-utils";
 
-
 describe("formatMessage", () => {
   it("일반 치환", () => {
     expect(formatMessage("Hello {name}", { name: "Alice" })).toBe("Hello Alice");
@@ -27,13 +26,13 @@ describe("formatMessage", () => {
     expect(formatMessage("{user.name}/{user_id}/{0}", {
       "user.name": "Alice",
       user_id: 10,
-      "0": "first"
+      0: "first",
     })).toBe("Alice/10/first");
   });
 
   it("인접한 토큰과 이스케이프된 토큰을 독립적으로 처리", () => {
     expect(formatMessage("{name}{name} ${name}{name} \\{name}{name}", {
-      name: "A"
+      name: "A",
     })).toBe("AA ${name}A \\{name}A");
   });
 
@@ -41,7 +40,7 @@ describe("formatMessage", () => {
     expect(formatMessage("{dollar}{name}{slash}{name}", {
       dollar: "$",
       slash: "\\",
-      name: "Alice"
+      name: "Alice",
     })).toBe("$Alice\\Alice");
   });
 
@@ -50,7 +49,7 @@ describe("formatMessage", () => {
       zero: 0,
       flag: false,
       nil: null,
-      missing: undefined
+      missing: undefined,
     })).toBe("0/false/null/undefined");
   });
 
@@ -62,8 +61,7 @@ describe("formatMessage", () => {
   it("치환 값의 특수 문자를 그대로 유지하고 다시 치환하지 않음", () => {
     expect(formatMessage("{value}", {
       value: "$&{name}",
-      name: "Alice"
+      name: "Alice",
     })).toBe("$&{name}");
   });
 });
-

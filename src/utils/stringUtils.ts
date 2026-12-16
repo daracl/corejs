@@ -1,10 +1,10 @@
-import { isNil } from "./isNil";
 import { hasProperty } from "./hasProperty";
+import { isNil } from "./isNil";
 import { trim } from "./str";
 
 /** null과 undefined는 동일하게, 나머지는 문자열 기준으로 비교합니다. */
 export function isSameValue(a: unknown, b: unknown): boolean {
-  return isNil(a) && isNil(b) || String(a) === String(b);
+  return (isNil(a) && isNil(b)) || String(a) === String(b);
 }
 
 /** 기존 UI 프로젝트의 32비트 문자열 해시를 반환합니다. 빈 문자열은 0입니다. */
@@ -36,7 +36,7 @@ export function addValueIfMissing(currentValue: string, addValue: string | null,
   let items = stringSplit(currentValue, delimiter).map(trim).filter(Boolean);
   if (originValues.length) {
     const allowed = new Set(originValues.map(trim));
-    items = items.filter(item => allowed.has(item));
+    items = items.filter((item) => allowed.has(item));
   }
   const values = new Set(items);
   if (values.has(addValue)) values.delete(addValue);
@@ -56,9 +56,15 @@ export function renderTemplate(template: string, data: Record<string, unknown>):
     const left = get(comparison[1]);
     const right = Number(comparison[3]);
     const numeric = Number(left);
-    const matched = comparison[2] === "==" ? left == right : comparison[2] === "!=" ? left != right
-      : comparison[2] === ">=" ? numeric >= right : comparison[2] === "<=" ? numeric <= right
-      : comparison[2] === ">" ? numeric > right : numeric < right;
+    const matched = comparison[2] === "=="
+      ? left == right
+      : comparison[2] === "!="
+        ? left != right
+        : comparison[2] === ">="
+          ? numeric >= right
+          : comparison[2] === "<="
+            ? numeric <= right
+            : comparison[2] === ">" ? numeric > right : numeric < right;
     return matched ? content : "";
   });
   return result.replace(/{{\s*(\w+)\s*}}/g, (_match, key: string) => String(get(key) ?? ""));

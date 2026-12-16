@@ -24,5 +24,4 @@ describe("str", () => {
   it("xss → unXss 는 원문으로 되돌아온다", () => {
     expect(str.unXss(str.xss(orginStr))).toBe(orginStr);
   });
-
 });

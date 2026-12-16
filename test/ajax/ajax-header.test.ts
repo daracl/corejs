@@ -1,4 +1,4 @@
-import { setupTestEnvironment, getAjaxInstance } from "./test-setup";
+import { getAjaxInstance, setupTestEnvironment } from "./test-setup";
 
 setupTestEnvironment();
 
@@ -8,9 +8,8 @@ describe("Ajax GET /api/list - Header Test", () => {
 
     const customHeaders = {
       "X-Custom-Header": "my-header-value",
-      "Authorization": "Bearer 12345",
+      Authorization: "Bearer 12345",
     };
-
 
     const res = await ajax.get("/api/header-value", { headers: customHeaders });
 
@@ -23,6 +22,6 @@ describe("Ajax GET /api/list - Header Test", () => {
     expect(requestHeaders["x-custom-header"]).toBe("my-header-value");
     expect(requestHeaders["authorization"]).toBe("Bearer 12345");
 
-     console.log('res.headers : ', res.headers);
+    console.log("res.headers : ", res.headers);
   });
 });

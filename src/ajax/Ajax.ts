@@ -1,10 +1,10 @@
-import { AjaxOptions, GlobalAjaxOptions } from "../types/web/AjaxOptions";
+import type { Loading } from "../Loading";
+import type { AjaxOptions, GlobalAjaxOptions } from "../types/web/AjaxOptions";
 import type { AjaxResponse } from "../types/web/AjaxResponse";
-import { FetchAjax } from "./FetchAjax";
-import { XHRAjax } from "./XHRAjax";
 import { joinUrl, objectDeepMerge } from "../utils";
 import { AjaxError } from "./AjaxError";
-import type { Loading } from "../Loading";
+import { FetchAjax } from "./FetchAjax";
+import { XHRAjax } from "./XHRAjax";
 
 /** 진행 중인 요청의 조회 정보입니다. 본문과 인증 헤더는 보관하지 않습니다. */
 export interface PendingAjaxRequest {
@@ -42,7 +42,7 @@ export class Ajax {
   constructor(options?: GlobalAjaxOptions) {
     this.options = objectDeepMerge(this.createGlobalAjaxOptions(), options || {}, { _excludeKeys: ["signal", "params", "loaderContainer"] });
     // 배열은 병합하면 기본 허용 메서드가 남으므로 지정한 값으로 교체한다
-    if (options?.validMethods) this.options.validMethods = options.validMethods.map(m => String(m).toUpperCase());
+    if (options?.validMethods) this.options.validMethods = options.validMethods.map((m) => String(m).toUpperCase());
     this.options.signal = options?.signal;
     this.options.params = options?.params;
     this.options.loaderContainer = options?.loaderContainer;
@@ -145,7 +145,7 @@ export class Ajax {
           message: `Invalid HTTP method: ${ajaxMethod}`,
           xhr: null,
           loadingInstance: null,
-        })
+        }),
       );
     }
 

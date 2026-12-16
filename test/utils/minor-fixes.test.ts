@@ -1,6 +1,6 @@
 import { isNumeric } from "../../src/utils/isNumeric";
-import { leftPad, rightPad, leftPadClamp } from "../../src/utils/str";
 import { toNumber } from "../../src/utils/number";
+import { leftPad, leftPadClamp, rightPad } from "../../src/utils/str";
 
 describe("isNumeric typeIgnore", () => {
   it("숫자와 숫자 문자열은 true 로 판정한다", () => {

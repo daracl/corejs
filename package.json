@@ -1,6 +1,6 @@
 {
   "name": "@daracl/core",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "sideEffects": [
     "src/index.umd.ts",
     "./style/*.scss",
@@ -71,19 +71,19 @@
     }
   },
   "scripts": {
-    "prepack": "npm run build",
-    "prepublishOnly": "npm run test:all",
+    "prepack": "pnpm run build",
+    "prepublishOnly": "pnpm run test:all",
     "build": "node scripts/build.mjs",
     "build:umd": "vite build --config vite.config.umd.mjs --mode production && vite build --config vite.config.umd.mjs --mode development",
     "build:escjs": "vite build --config vite.config.mjs --mode production && vite build --config vite.config.mjs --mode development",
-    "mergenclean": "npm run copy-dts && npm run build:tsc && npm run copy-unmin && npm run clean:unmin && npm run copy-html",
+    "mergenclean": "pnpm run copy-dts && pnpm run build:tsc && pnpm run copy-unmin && pnpm run clean:unmin && pnpm run copy-html",
     "build:tsc": "tsc --project tsconfig-build.json --emitDeclarationOnly",
-    "dev": "concurrently \"npm run dev:vite\" \"npm run dev:server\"",
+    "dev": "concurrently \"pnpm run dev:vite\" \"pnpm run dev:server\"",
     "dev:vite": "vite",
     "dev:server": "ts-node --compiler-options \"{\\\"module\\\":\\\"CommonJS\\\"}\" api/index.ts",
     "preview": "vite preview",
     "docs:gen": "typedoc --tsconfig tsconfig.doc.json",
-    "dts:gen": "npm run build:tsc",
+    "dts:gen": "pnpm run build:tsc",
     "test": "jest",
     "test:ajax": "jest test/ajax/index.test.ts",
     "test:all": "jest --testPathIgnorePatterns=test/ajax/ajax-.*.test.ts",
@@ -97,18 +97,16 @@
     "test:package": "node scripts/package-smoke.mjs",
     "clean:results": "node scripts/clean-results.mjs",
     "clean:results:all": "node scripts/clean-results.mjs --all",
-    "audit:security": "npm audit --omit=dev",
-    "audit:security:all": "npm audit"
-  },
-  "prettier": {
-    "printWidth": 256,
-    "useTabs": false,
-    "tabWidth": 2,
-    "bracketSpacing": true,
-    "semi": true,
-    "singleQuote": false
+    "audit:security": "pnpm audit --prod",
+    "audit:security:all": "pnpm audit",
+    "lint": "pnpm run --parallel --no-bail \"/^lint:(code|styles)$/\"",
+    "lint:fix": "pnpm run --parallel --no-bail \"/^lint:(code|styles)$/\" --fix",
+    "lint:code": "eslint .",
+    "lint:styles": "stylelint \"style/**/*.scss\"",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@daracl/lint-config": "0.0.7",
     "@types/cors": "^2.8.19",
     "@types/express": "^4.17.25",
     "@types/jest": "^30.0.0",
@@ -116,24 +114,25 @@
     "@types/node": "^20.1.0",
     "concurrently": "^9.2.1",
     "cors": "^2.8.5",
+    "eslint": "10.6.0",
+    "express": "^4.22.3",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "jest-html-reporter": "^4.4.2",
     "multer": "^2.5.0",
-    "prettier": "^2.8.8",
+    "rollup": "^4.65.1",
     "sass": "^1.106.1",
+    "stylelint": "18.2.0",
     "supertest": "^7.1.4",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "tslib": "^2.8.1",
     "typedoc": "^0.28.20",
     "typescript": "5.6.3",
-    "vite": "~7.3.7",
-    "express": "^4.22.3",
-    "rollup": "^4.65.1"
+    "vite": "~7.3.7"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
-  "packageManager": "npm@12.2.1"
+  "packageManager": "pnpm@12.28.0"
 }

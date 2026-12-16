@@ -13,7 +13,7 @@ const TARGETS = [
   { css: 'daracl.min.css', style: 'compressed' },
 ];
 
-const normalize = text => text.replace(/\r\n/g, '\n');
+const normalize = (text) => text.replace(/\r\n/g, '\n');
 
 /**
  * 컴파일 결과를 { 파일명: 내용 } 으로 반환합니다. 소스맵의 sources 는 절대 경로 대신 SCSS 파일명으로 고정해
@@ -24,7 +24,10 @@ export function compileStyleOutputs(projectRoot = root) {
   const outputs = {};
   for (const { css, style } of TARGETS) {
     const result = sass.compile(join(projectRoot, 'style', ENTRY), {
-      style, sourceMap: true, loadPaths: [join(root, 'node_modules')], logger: sass.Logger.silent,
+      style,
+      sourceMap: true,
+      loadPaths: [join(root, 'node_modules')],
+      logger: sass.Logger.silent,
     });
     const map = { ...result.sourceMap, sources: [ENTRY], file: css };
     delete map.sourcesContent;
@@ -53,7 +56,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (process.argv.length > 3 || (process.argv[2] && process.argv[2] !== '--check')) throw new Error('사용법: node scripts/build-styles.mjs [--check]');
   if (process.argv[2] === '--check') {
     const stale = staleStyles();
-    if (stale.length) { console.error(`style/ 생성 파일이 daracl.scss 와 다릅니다: ${stale.join(', ')}\nnpm run build 로 갱신하세요.`); process.exitCode = 1; }
-    else console.log('style/ 생성 파일이 최신입니다.');
+    if (stale.length) { console.error(`style/ 생성 파일이 daracl.scss 와 다릅니다: ${stale.join(', ')}\npnpm run build 로 갱신하세요.`); process.exitCode = 1; } else console.log('style/ 생성 파일이 최신입니다.');
   } else console.log(`style/ 생성 파일을 갱신했습니다: ${writeStyles().join(', ')}`);
 }

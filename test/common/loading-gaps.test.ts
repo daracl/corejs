@@ -23,7 +23,7 @@ describe("Loading 보강", () => {
 
   it("취소 버튼은 callback 이 false 를 반환하면 로더를 유지하고 그 외에는 숨긴다", () => {
     let keep = true;
-    const callback = jest.fn(() => (keep ? false : true));
+    const callback = jest.fn(() => (!keep));
     new Loading("#t", { enableCancelButton: true, callback });
     const button = () => document.querySelector<HTMLButtonElement>(".daracl-cl-btn")!;
     button().click();

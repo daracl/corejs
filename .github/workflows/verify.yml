@@ -8,14 +8,22 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      # Node 를 먼저 준비하고 pnpm 을 설치한다(pnpm/action-setup v6 권장 순서).
+      # setup-node 는 packageManager(pnpm) 를 보고 캐시를 켜는데 그 시점에는 pnpm 이 없어 실패하므로 끄고,
+      # pnpm store 캐시는 pnpm/action-setup 의 cache 로 한다.
+      - uses: actions/setup-node@v5
         with:
           node-version: 24.20.0
-          cache: npm
-      - run: npm install --global npm@12.2.1
-      - run: npm ci
-      - run: npm run verify
-      - run: npm run test:scripts
-      - run: npm run test:package
-      - run: npm audit --omit=dev
+          package-manager-cache: false
+      # pnpm 버전은 package.json 의 packageManager 를 따른다
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm run verify
+      - run: pnpm run test:scripts
+      # 패키징 검증은 Node 와 함께 설치된 npm 으로 pack · install 한다(scripts/package-smoke.mjs)
+      - run: pnpm run test:package
+      - run: pnpm audit --prod

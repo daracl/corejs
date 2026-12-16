@@ -1,6 +1,6 @@
-import { isNumber } from "./typeChecks";
-import { isString } from "./isString";
 import { isDate } from "./isDate";
+import { isString } from "./isString";
+import { isNumber } from "./typeChecks";
 
 // 부호, 천 단위 쉼표(1,234) 또는 일반 숫자, 소수, 지수만 허용한다. 16진수(0x10)·잘못된 쉼표 위치(1,2,3)는 제외한다.
 const NUMERIC_TEXT = /^[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
@@ -29,7 +29,8 @@ export function clamp(value: number, min: number, max: number): number {
 export function formatNumber(value: number, pattern: string): string {
   const decimals = (pattern.split(".")[1] ?? "").replace(/[^0#]/g, "").length;
   return value.toLocaleString("en-US", {
-    minimumFractionDigits: decimals, maximumFractionDigits: decimals,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
     useGrouping: pattern.split(".")[0].includes(","),
   });
 }

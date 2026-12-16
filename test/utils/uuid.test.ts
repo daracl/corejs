@@ -26,12 +26,12 @@ describe("UUID 생성과 기존 API 호환성", () => {
     expect(random).not.toHaveBeenCalled();
   });
 
-  it.each([undefined, true, false])("uuid(%s)의 기존 하이픈 옵션을 유지한다", flag => {
+  it.each([undefined, true, false])("uuid(%s)의 기존 하이픈 옵션을 유지한다", (flag) => {
     setCrypto({ randomUUID: () => nativeValue });
     expect(uuid(flag)).toBe(flag === false ? nativeValue : compactValue);
   });
 
-  it.each([0, 255])("getRandomValues의 %s 바이트에 버전·variant를 적용한다", value => {
+  it.each([0, 255])("getRandomValues의 %s 바이트에 버전·variant를 적용한다", (value) => {
     const getRandomValues = jest.fn((bytes: Uint8Array) => bytes.fill(value));
     setCrypto({ getRandomValues });
     const random = jest.spyOn(Math, "random");
@@ -41,7 +41,7 @@ describe("UUID 생성과 기존 API 호환성", () => {
     expect(random).not.toHaveBeenCalled();
   });
 
-  it.each([undefined, {}])("crypto API가 없으면 난수 fallback으로 16바이트를 채운다: %p", crypto => {
+  it.each([undefined, {}])("crypto API가 없으면 난수 fallback으로 16바이트를 채운다: %p", (crypto) => {
     setCrypto(crypto);
     const random = jest.spyOn(Math, "random").mockReturnValue(0);
     const result = createUuid();

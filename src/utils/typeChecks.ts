@@ -1,5 +1,5 @@
-import { isObject } from "./isObject";
 import { isFunction } from "./isFunction";
+import { isObject } from "./isObject";
 
 /** 숫자 타입인지 검사합니다. 숫자 문자열과 NaN은 제외합니다. */
 export function isNumber(value: unknown): value is number {

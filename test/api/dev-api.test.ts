@@ -1,23 +1,25 @@
 /** @jest-environment node */
+import type { Server } from "node:http";
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Server } from "node:http";
 
 mkdirSync(join(process.cwd(), "test-results"), { recursive: true });
 const uploadDir = mkdtempSync(join(process.cwd(), "test-results", "api-dev-"));
 const previousUploadDir = process.env.DARACL_UPLOAD_DIR;
 process.env.DARACL_UPLOAD_DIR = uploadDir;
 const serverModule = require("../../api/server");
+
 const app = serverModule.default;
 const request = require("supertest");
+
 let server: Server;
 
 beforeAll(async () => {
-  await new Promise<void>(resolve => { server = app.listen(0, "127.0.0.1", resolve); });
+  await new Promise<void>((resolve) => { server = app.listen(0, "127.0.0.1", resolve); });
 });
 
 afterAll(async () => {
-  await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+  await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
   rmSync(uploadDir, { recursive: true, force: true });
   if (previousUploadDir === undefined) delete process.env.DARACL_UPLOAD_DIR;
   else process.env.DARACL_UPLOAD_DIR = previousUploadDir;

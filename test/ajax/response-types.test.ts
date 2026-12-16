@@ -1,5 +1,5 @@
-import { Ajax } from "../../src/ajax/Ajax";
 import type { AjaxResponse } from "../../src/types/web/AjaxResponse";
+import { Ajax } from "../../src/ajax/Ajax";
 
 interface User { id: number; name: string }
 
@@ -9,7 +9,10 @@ describe("Ajax 응답 타입", () => {
 
   const mockFetch = (text: string, status = 200) => {
     global.fetch = jest.fn().mockResolvedValue({
-      status, statusText: "", ok: status < 400, text: async () => text,
+      status,
+      statusText: "",
+      ok: status < 400,
+      text: async () => text,
       headers: { forEach: (cb: (value: string, key: string) => void) => cb("application/json", "content-type") },
     });
   };

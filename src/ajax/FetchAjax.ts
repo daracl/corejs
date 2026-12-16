@@ -1,4 +1,4 @@
-import { AjaxOptions, GlobalAjaxOptions } from "../types/web/AjaxOptions";
+import type { AjaxOptions, GlobalAjaxOptions } from "../types/web/AjaxOptions";
 import { Loading } from "../Loading";
 import { isObject, objectToQueryString } from "../utils";
 import { AjaxAbstract } from "./AjaxAbstract";
@@ -10,7 +10,6 @@ import { AjaxError } from "./AjaxError";
  * Fetch API 기반의 Ajax 요청을 처리하는 클래스입니다.
  */
 export class FetchAjax extends AjaxAbstract {
-  
   constructor(options: GlobalAjaxOptions) {
     super(options);
   }
@@ -36,14 +35,14 @@ export class FetchAjax extends AjaxAbstract {
     try {
       const { finalUrl, preparedData, isForm } = this.buildRequestData(this.resolveUrl(url, originalUrl, opts), method, opts);
       const fetchHeaders: Record<string, string> = this.cleanHeaders(opts.headers);
-      const hasContentType = () => Object.keys(fetchHeaders).some(k => k.toLowerCase() === "content-type");
+      const hasContentType = () => Object.keys(fetchHeaders).some((k) => k.toLowerCase() === "content-type");
       let body: any = undefined;
 
       if (!this.isBodylessMethod(method)) {
         if (isForm) {
           body = preparedData;
           // 브라우저가 Content-Type과 boundary를 설정하도록 Content-Type 제거
-          Object.keys(fetchHeaders).forEach(k => {
+          Object.keys(fetchHeaders).forEach((k) => {
             if (k.toLowerCase() === "content-type") delete fetchHeaders[k];
           });
         } else if (opts.rawBody) {
@@ -51,7 +50,7 @@ export class FetchAjax extends AjaxAbstract {
           body = preparedData ?? undefined;
         } else if (isObject(preparedData) && !this.isRawBody(preparedData)) {
           // 헤더 이름은 대소문자를 구분하지 않으므로 어떤 철자로 지정했는지 찾는다
-          const contentTypeKey = Object.keys(fetchHeaders).find(k => k.toLowerCase() === "content-type");
+          const contentTypeKey = Object.keys(fetchHeaders).find((k) => k.toLowerCase() === "content-type");
           const contentType = contentTypeKey ? fetchHeaders[contentTypeKey].toLowerCase() : "";
           if (contentType.includes("application/x-www-form-urlencoded")) {
             body = objectToQueryString(preparedData);
@@ -97,7 +96,7 @@ export class FetchAjax extends AjaxAbstract {
             xhr: response,
             headers: this.parseFetchHeaders(response),
             loadingInstance,
-          })
+          }),
         );
       }
 
@@ -139,7 +138,7 @@ export class FetchAjax extends AjaxAbstract {
           opts,
           error: err,
           loadingInstance,
-        })
+        }),
       );
     } finally {
       opts.signal?.removeEventListener("abort", onAbort);
@@ -150,12 +149,11 @@ export class FetchAjax extends AjaxAbstract {
   // 요청 준비를 처리합니다.
   private prepareRequest(opts: AjaxOptions): { loadingInstance: Loading | null; abortController: AbortController | null } {
     let loadingInstance: Loading | null = null;
-    let abortController: AbortController | null = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const abortController: AbortController | null = typeof AbortController !== "undefined" ? new AbortController() : null;
     const loaderSelector = opts.enableLoader === false ? null : opts.loaderContainer;
 
     if (loaderSelector) {
       if (opts.loaderOption?.enableCancelButton && typeof AbortController !== "undefined") {
-
         const originalCallback = opts.loaderOption.callback;
         opts.loaderOption = { ...opts.loaderOption, callback: () => {
           abortController!.abort();
@@ -175,7 +173,6 @@ export class FetchAjax extends AjaxAbstract {
 
     return { loadingInstance, abortController };
   }
-  
 
   // 응답 headers를 파싱합니다.
   private parseFetchHeaders(response: Response) {

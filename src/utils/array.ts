@@ -78,5 +78,5 @@ export function arrayEquals<T, U = T>(a: readonly T[], b: readonly T[], ignoreOr
 export function toListValue(value: unknown, delimiter = ","): unknown[] {
   if (isNil(value)) return [];
   if (isArray(value)) return value;
-  return String(value).split(delimiter || ",").map(item => item.trim()).filter(Boolean);
+  return String(value).split(delimiter || ",").map((item) => item.trim()).filter(Boolean);
 }

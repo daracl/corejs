@@ -13,7 +13,10 @@ function copyProperties(source: any, target: any, context: CopyContext): void {
     if (key === "__proto__" || key === "constructor" || key === "prototype") continue;
     if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
     Object.defineProperty(target, key, {
-      value: copy(source[key], context), enumerable: true, writable: true, configurable: true,
+      value: copy(source[key], context),
+      enumerable: true,
+      writable: true,
+      configurable: true,
     });
   }
 }

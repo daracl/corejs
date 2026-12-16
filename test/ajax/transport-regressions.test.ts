@@ -1,12 +1,12 @@
+import { Ajax } from "../../src/ajax/Ajax";
 import { FetchAjax } from "../../src/ajax/FetchAjax";
 import { XHRAjax } from "../../src/ajax/XHRAjax";
-import { Ajax } from "../../src/ajax/Ajax";
 
 describe("Ajax transport regressions", () => {
   const originalFetch = global.fetch;
   afterEach(() => { global.fetch = originalFetch; jest.restoreAllMocks(); jest.useRealTimers(); });
 
-  it.each([false, true])("times out without a loader, including response body reads: %s", async bodyPending => {
+  it.each([false, true])("times out without a loader, including response body reads: %s", async (bodyPending) => {
     jest.useFakeTimers();
     global.fetch = jest.fn((_url, init) => new Promise((resolve, reject) => {
       const abort = () => reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
@@ -44,7 +44,7 @@ describe("Ajax transport regressions", () => {
   it("opens XHR once and respects lowercase form headers without mutating options", async () => {
     const open = jest.spyOn(XMLHttpRequest.prototype, "open").mockImplementation(() => {});
     const header = jest.spyOn(XMLHttpRequest.prototype, "setRequestHeader").mockImplementation(() => {});
-    jest.spyOn(XMLHttpRequest.prototype, "send").mockImplementation(function(this: XMLHttpRequest) {
+    jest.spyOn(XMLHttpRequest.prototype, "send").mockImplementation(function (this: XMLHttpRequest) {
       Object.defineProperties(this, { readyState: { value: 4 }, status: { value: 200 }, responseText: { value: "ok" } });
       this.onreadystatechange!(new Event("readystatechange"));
     });

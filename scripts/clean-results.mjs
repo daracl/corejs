@@ -15,7 +15,7 @@ export const EVIDENCE_PATTERNS = [/^security-/, /^build-security\.log$/, /^utils
 
 function protectionOf(name) {
   if (PROTECTED_ENTRIES.has(name)) return 'protected';
-  return EVIDENCE_PATTERNS.some(pattern => pattern.test(name)) ? 'evidence' : null;
+  return EVIDENCE_PATTERNS.some((pattern) => pattern.test(name)) ? 'evidence' : null;
 }
 
 /** 폴더 크기를 바이트로 계산합니다. 링크는 따라가지 않습니다. */
@@ -95,8 +95,7 @@ function parseArgs(args) {
   for (const arg of args) {
     if (arg === '--all') options.all = true;
     else if (arg === '--dry-run') options.dryRun = true;
-    else if (/^--days=\d+$/.test(arg)) { options.days = Number(arg.slice('--days='.length)); explicitDays = true; }
-    else throw new Error(`지원하지 않는 인자입니다: ${arg}\n사용법: node scripts/clean-results.mjs [--days=N | --all] [--dry-run]`);
+    else if (/^--days=\d+$/.test(arg)) { options.days = Number(arg.slice('--days='.length)); explicitDays = true; } else throw new Error(`지원하지 않는 인자입니다: ${arg}\n사용법: node scripts/clean-results.mjs [--days=N | --all] [--dry-run]`);
   }
   if (options.all && explicitDays) throw new Error('--all과 --days는 함께 쓸 수 없습니다.');
   return options;

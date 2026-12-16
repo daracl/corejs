@@ -1,9 +1,8 @@
-import { setupTestEnvironment, getAjaxInstance } from "./test-setup";
+import { getAjaxInstance, setupTestEnvironment } from "./test-setup";
 
 setupTestEnvironment(); // beforeAll / afterAll 자동 적용
 
 describe("Ajax Multiple File Upload Tests", () => {
-
   it("should upload multiple files via /api/upload-multiple", async () => {
     const ajax = getAjaxInstance();
 

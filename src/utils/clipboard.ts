@@ -1,5 +1,5 @@
-import { isString } from "./isString";
 import { isNil } from "./isNil";
+import { isString } from "./isString";
 
 /** 탭·줄바꿈·큰따옴표가 있는 문자열을 인용 셀로 변환합니다. */
 export function escapeCellValue<T>(value: T): T | string {
@@ -15,10 +15,8 @@ export function parseClipboard(text: string): string[][] {
     const char = text[index], next = text[index + 1];
     rowEnded = false;
     if (char === '"') {
-      if (inQuotes && next === '"') { cell += '"'; index++; }
-      else inQuotes = !inQuotes;
-    } else if (!inQuotes && char === "\t") { row.push(cell); cell = ""; }
-    else if (!inQuotes && (char === "\n" || char === "\r")) {
+      if (inQuotes && next === '"') { cell += '"'; index++; } else inQuotes = !inQuotes;
+    } else if (!inQuotes && char === "\t") { row.push(cell); cell = ""; } else if (!inQuotes && (char === "\n" || char === "\r")) {
       if (char === "\r" && next === "\n") index++;
       row.push(cell); rows.push(row); row = []; cell = ""; rowEnded = true;
     } else cell += char;
@@ -30,7 +28,7 @@ export function parseClipboard(text: string): string[][] {
 
 /** 기존 어댑터 계약대로 셀 안의 탭·줄바꿈은 공백으로 치환해 TSV를 생성합니다. */
 export function toTsv(rows: readonly object[], fields: readonly string[]): string {
-  return rows.map(row => fields.map(field => {
+  return rows.map((row) => fields.map((field) => {
     const value = (row as Record<string, unknown>)[field];
     return isNil(value) ? "" : String(value).replace(/[\t\n\r]/g, " ");
   }).join("\t")).join("\n");
@@ -38,5 +36,5 @@ export function toTsv(rows: readonly object[], fields: readonly string[]): strin
 
 /** 인용 처리가 없는 단순 TSV를 해석하고 마지막 줄바꿈 하나를 제거합니다. */
 export function parseTsv(text: string): string[][] {
-  return text.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n").map(line => line.split("\t"));
+  return text.replace(/\r\n/g, "\n").replace(/\n$/, "").split("\n").map((line) => line.split("\t"));
 }

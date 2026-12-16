@@ -109,7 +109,7 @@ export function popup(url: string, options: PopupOptions = {}): Window | null {
     .filter(([, value]) => value !== undefined && value !== null)
     .map(([key, value]) => [key, serializeValue(value)] as const);
   // 예약된 창 이름을 피하고 같은 이름의 팝업은 재사용합니다.
-  const name = options.name ? encodeURIComponent(options.name) : "daracl_" + uuid();
+  const name = options.name ? encodeURIComponent(options.name) : `daracl_${uuid()}`;
 
   if (method === "GET") {
     for (const [key, value] of entries) destination.searchParams.set(key, value);

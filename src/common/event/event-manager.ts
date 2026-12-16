@@ -13,7 +13,7 @@ function matchesEventType(target: { name: string; namespaces: string[] }, regist
   // 이름과 네임스페이스가 모두 비어 있으면(예: "." 나 "") 전체 삭제가 되지 않도록 아무것도 일치시키지 않는다
   if (!target.name && !target.namespaces.length) return false;
   if (target.name && target.name !== registered.name) return false;
-  return target.namespaces.every(namespace => registered.namespaces.includes(namespace));
+  return target.namespaces.every((namespace) => registered.namespaces.includes(namespace));
 }
 
 /**
@@ -26,7 +26,7 @@ export class EventManager {
   private targets = new Set<{ deref(): Node | undefined }>();
   private refs = new WeakMap<Node, { deref(): Node | undefined }>();
   // 요소가 GC 되면 offAll 이 순회할 목록에서도 해당 약한 참조를 지운다
-  private finalizer = typeof FinalizationRegistry === "function" ? new FinalizationRegistry<{ deref(): Node | undefined }>(ref => { this.targets.delete(ref); }) : undefined;
+  private finalizer = typeof FinalizationRegistry === "function" ? new FinalizationRegistry<{ deref(): Node | undefined }>((ref) => { this.targets.delete(ref); }) : undefined;
 
   public on(el: Element | string | NodeList | null | Document | Element[], type: string, listener?: any, selector?: any, fnOpts?: any) {
     if (el == null || typeof listener !== "function") return;
@@ -73,9 +73,9 @@ export class EventManager {
     if (el == null) return el;
     const types = type.trim().split(/\s+/).filter(Boolean).map(parseEventType);
     for (const target of $querySelectorList(el)) {
-      const remaining = (this.registrations.get(target) ?? []).filter(entry => {
+      const remaining = (this.registrations.get(target) ?? []).filter((entry) => {
         const registered = parseEventType(entry.type);
-        if (!types.some(item => matchesEventType(item, registered))) return true;
+        if (!types.some((item) => matchesEventType(item, registered))) return true;
         target.removeEventListener(registered.name, entry.handler, entry.capture);
         return false;
       });
@@ -100,7 +100,7 @@ export class EventManager {
 
   // 리스너 제거 없이 등록 정보만 지운다(브라우저가 이미 제거한 once·signal 용)
   private release(target: Node, entry: Registration): void {
-    const remaining = (this.registrations.get(target) ?? []).filter(item => item !== entry);
+    const remaining = (this.registrations.get(target) ?? []).filter((item) => item !== entry);
     if (remaining.length) this.registrations.set(target, remaining);
     else this.untrack(target);
   }

@@ -4,7 +4,10 @@
       "Bash(node scripts/harness.mjs*)",
       "Bash(git status*)",
       "Bash(git diff*)",
-      "Bash(git log*)"
+      "Bash(git log*)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm lint:fix)",
+      "Bash(pnpm typecheck)"
     ],
     "deny": [
       "Edit(dist/**)",

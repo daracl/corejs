@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite';
 import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'vite';
 import { commonConfig, topBanner } from './vite.common.mjs';
 
 export default defineConfig({
@@ -15,7 +15,7 @@ export default defineConfig({
     lib: {
       entry: fileURLToPath(new URL('./src/utils/index.ts', import.meta.url)),
       formats: ['es', 'cjs'],
-      fileName: format => format === 'es' ? 'utils.js' : 'utils.cjs',
+      fileName: (format) => format === 'es' ? 'utils.js' : 'utils.cjs',
     },
     rollupOptions: { output: { banner: topBanner } },
   },

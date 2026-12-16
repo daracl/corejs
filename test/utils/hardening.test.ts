@@ -1,17 +1,17 @@
 import { readFileSync } from "fs";
-import { createMatcher } from "../../src/utils/data";
-import { isRiskyRegex } from "../../src/utils/regex";
-import { matchCount, escapeHTML } from "../../src/utils/str";
-import { formatMessage } from "../../src/common/message";
-import { parseClipboard } from "../../src/utils/clipboard";
-import { insertToArray } from "../../src/utils/array";
 import { removeAttr } from "../../src/common/dom";
 import { EventManager } from "../../src/common/event";
-import { getURLParams, getURLParam } from "../../src/utils/getURLParams";
-import { sanitizeHtml } from "../../src/utils/sanitizeHtml";
-import { popup } from "../../src/utils/popup";
-import { downloadText } from "../../src/utils/browser";
+import { formatMessage } from "../../src/common/message";
 import { Loading } from "../../src/Loading";
+import { insertToArray } from "../../src/utils/array";
+import { downloadText } from "../../src/utils/browser";
+import { parseClipboard } from "../../src/utils/clipboard";
+import { createMatcher } from "../../src/utils/data";
+import { getURLParam, getURLParams } from "../../src/utils/getURLParams";
+import { popup } from "../../src/utils/popup";
+import { isRiskyRegex } from "../../src/utils/regex";
+import { sanitizeHtml } from "../../src/utils/sanitizeHtml";
+import { escapeHTML, matchCount } from "../../src/utils/str";
 
 describe("정규식 검색 방어", () => {
   it("역추적 위험 패턴을 감지한다", () => {
@@ -35,12 +35,12 @@ describe("정규식 검색 방어", () => {
     // 반복이 없는 패턴은 10000자, 2개는 1000자, 3개는 200자까지만 정규식을 적용한다
     const simple = createMatcher("^a", { useRegex: true });
     expect(simple("abc")).toBe(true);
-    expect(simple("b".repeat(10001) + "^a")).toBe(true);
-    expect(simple("a" + "b".repeat(10001))).toBe(false);
+    expect(simple(`${"b".repeat(10001)}^a`)).toBe(true);
+    expect(simple(`a${"b".repeat(10001)}`)).toBe(false);
 
     const three = createMatcher("^a*a*a*b", { useRegex: true });
     expect(three("aab")).toBe(true);
-    expect(three("a".repeat(300) + "^a*a*a*b")).toBe(true);
+    expect(three(`${"a".repeat(300)}^a*a*a*b`)).toBe(true);
   });
 
   it("3개 반복 패턴도 상한 안에서는 오래 걸리지 않고, 상한을 넘으면 리터럴이라 즉시 끝난다", () => {
@@ -62,7 +62,7 @@ describe("정규식 검색 방어", () => {
 
 describe("문자열·메시지", () => {
   it("escapeHTML 은 작은따옴표도 이스케이프한다", () => {
-    expect(escapeHTML(`<a href='x' title="y">&`)).toBe("&lt;a href=&#39;x&#39; title=&#34;y&#34;&gt;&amp;");
+    expect(escapeHTML("<a href='x' title=\"y\">&")).toBe("&lt;a href=&#39;x&#39; title=&#34;y&#34;&gt;&amp;");
   });
 
   it("formatMessage 는 Object.prototype 기본 속성을 치환하지 않는다", () => {
@@ -257,7 +257,7 @@ describe("popup / downloadText / package", () => {
   it("package.json 의 ./umd 는 import·require·default 를 모두 제공한다", () => {
     const pkg = JSON.parse(readFileSync("package.json", "utf8"));
     expect(pkg.exports["./umd"]).toEqual({ import: expect.any(String), require: expect.any(String), default: expect.any(String) });
-    expect(Object.keys(pkg).filter(key => key.startsWith("editor.") || key.startsWith("["))).toEqual([]);
+    expect(Object.keys(pkg).filter((key) => key.startsWith("editor.") || key.startsWith("["))).toEqual([]);
   });
 });
 

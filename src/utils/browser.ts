@@ -1,4 +1,6 @@
 /** 클립보드 기록을 시도하고 실패 시 임시 textarea로 대체합니다. */
+import { createHTMLElement } from "./dom";
+
 export async function writeClipboard(text: string): Promise<boolean> {
   try {
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
@@ -11,9 +13,7 @@ export async function writeClipboard(text: string): Promise<boolean> {
   const textarea = createHTMLElement("textarea", undefined, { style: { position: "fixed", top: "-9999px", left: "-9999px" } });
   textarea.value = text;
   document.body.appendChild(textarea);
-  try { textarea.select(); return document.execCommand("copy"); }
-  catch { return false; }
-  finally { textarea.remove(); (active as HTMLElement | null)?.focus?.(); }
+  try { textarea.select(); return document.execCommand("copy"); } catch { return false; } finally { textarea.remove(); (active as HTMLElement | null)?.focus?.(); }
 }
 
 /** URL을 다운로드합니다. 전달한 URL의 신뢰 여부는 호출자가 확인합니다. */
@@ -43,5 +43,3 @@ export function serializeSvg(svg: SVGElement): string {
   if (!clone.getAttribute("xmlns")) clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   return new XMLSerializer().serializeToString(clone);
 }
-import { createHTMLElement } from "./dom";
-

@@ -1,13 +1,17 @@
 import { deepCopy } from "../../src/utils/deepCopy";
-import { objectDeepMerge, arrayDeepMerge } from "../../src/utils/deepMerge";
-import { objectToQueryString } from "../../src/utils/objectToQueryString";
+import { arrayDeepMerge, objectDeepMerge } from "../../src/utils/deepMerge";
 import { getURLParams } from "../../src/utils/getURLParams";
+import { objectToQueryString } from "../../src/utils/objectToQueryString";
 import { replaceParameter } from "../../src/utils/replaceParameter";
 
 describe("utility regressions", () => {
   it("replaces template keys literally and preserves falsy values and dollar strings", () => {
     expect(replaceParameter("#a.b#/#axb#/#zero#/#bool#/#money#", {
-      "a.b": "literal", axb: "other", zero: 0, bool: false, money: "$&",
+      "a.b": "literal",
+      axb: "other",
+      zero: 0,
+      bool: false,
+      money: "$&",
     })).toBe("literal/other/0/false/$&");
     expect(replaceParameter("#constructor#", {})).toBe("");
   });

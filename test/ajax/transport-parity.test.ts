@@ -40,7 +40,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
     await expect(ajax.request({ url: "/api", method: "patch" })).resolves.toMatchObject({ status: 200 });
   });
 
-  it.each(["fetch", "xhr"] as const)("값이 없는 헤더는 %s 에서 보내지 않는다", async mode => {
+  it.each(["fetch", "xhr"] as const)("값이 없는 헤더는 %s 에서 보내지 않는다", async (mode) => {
     const xhrHeaders = mockXHR(200, "{}");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
     await transports[mode]().request("/api", "POST", { headers: { Authorization: undefined, "X-Empty": "", "X-Ok": "1" }, data: { a: 1 } });
@@ -56,7 +56,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
     expect(headers).not.toHaveProperty("Content-Type");
   });
 
-  it.each(["fetch", "xhr"] as const)("문자열 본문은 %s 에서 form-urlencoded 로 보낸다", async mode => {
+  it.each(["fetch", "xhr"] as const)("문자열 본문은 %s 에서 form-urlencoded 로 보낸다", async (mode) => {
     const xhrHeaders = mockXHR(200, "{}");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
     await transports[mode]().request("/api", "POST", { data: "a=1" });
@@ -64,7 +64,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
     expect(sent["Content-Type"]).toBe("application/x-www-form-urlencoded");
   });
 
-  it.each(["fetch", "xhr"] as const)("beforeRequest 예외는 %s 에서 callback AjaxError 가 된다", async mode => {
+  it.each(["fetch", "xhr"] as const)("beforeRequest 예외는 %s 에서 callback AjaxError 가 된다", async (mode) => {
     mockXHR(200, "{}");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
     const boom = new Error("before failed");
@@ -72,7 +72,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
       .rejects.toMatchObject({ name: "AjaxError", type: "callback", error: boom });
   });
 
-  it.each(["fetch", "xhr"] as const)("beforeResponse 예외는 %s 에서 network 가 아닌 callback 이다", async mode => {
+  it.each(["fetch", "xhr"] as const)("beforeResponse 예외는 %s 에서 network 가 아닌 callback 이다", async (mode) => {
     mockXHR(200, "{}");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
     const boom = new Error("after failed");
@@ -80,21 +80,21 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
       .rejects.toMatchObject({ type: "callback", error: boom });
   });
 
-  it.each(["fetch", "xhr"] as const)("성공 응답의 JSON 파싱 실패는 %s 에서 parse 오류로 reject 한다", async mode => {
+  it.each(["fetch", "xhr"] as const)("성공 응답의 JSON 파싱 실패는 %s 에서 parse 오류로 reject 한다", async (mode) => {
     mockXHR(200, "<html>");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "<html>"));
     await expect(transports[mode]().request("/api", "GET", { responseType: "json" }))
       .rejects.toMatchObject({ type: "parse", status: 200, responseText: "<html>" });
   });
 
-  it.each(["fetch", "xhr"] as const)("HTTP 오류 응답이 JSON 이 아니어도 %s 에서 http 오류를 유지한다", async mode => {
+  it.each(["fetch", "xhr"] as const)("HTTP 오류 응답이 JSON 이 아니어도 %s 에서 http 오류를 유지한다", async (mode) => {
     mockXHR(500, "Server Error");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(500, "Server Error"));
     await expect(transports[mode]().request("/api", "GET", { responseType: "json" }))
       .rejects.toMatchObject({ type: "http", status: 500 });
   });
 
-  it.each(["fetch", "xhr"] as const)("빈 본문(204)은 %s 에서 null 로 성공한다", async mode => {
+  it.each(["fetch", "xhr"] as const)("빈 본문(204)은 %s 에서 null 로 성공한다", async (mode) => {
     mockXHR(204, "");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(204, ""));
     await expect(transports[mode]().request("/api", "GET", { responseType: "json" })).resolves.toMatchObject({ data: null });
@@ -105,7 +105,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
     await new FetchAjax({}).request("/api", "POST", { headers: { "CONTENT-TYPE": "application/x-www-form-urlencoded" }, data: { a: 1 } });
     const init = (global.fetch as jest.Mock).mock.calls[0][1];
     expect(init.body).toBe("a=1");
-    expect(Object.keys(init.headers).filter(k => k.toLowerCase() === "content-type")).toEqual(["CONTENT-TYPE"]);
+    expect(Object.keys(init.headers).filter((k) => k.toLowerCase() === "content-type")).toEqual(["CONTENT-TYPE"]);
   });
 
   it("0, false 헤더 값은 보낸다", async () => {
@@ -149,7 +149,9 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
     let body: unknown = payload;
     jest.spyOn(XMLHttpRequest.prototype, "send").mockImplementation(function (this: XMLHttpRequest) {
       Object.defineProperties(this, {
-        readyState: { value: 4 }, status: { value: status }, response: { get: () => body },
+        readyState: { value: 4 },
+        status: { value: status },
+        response: { get: () => body },
         responseText: { get() { throw new DOMException("InvalidStateError"); } },
       });
       this.onreadystatechange!(new Event("readystatechange"));
@@ -187,21 +189,21 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
     await secondAssertion;
   });
 
-  it.each(["fetch", "xhr"] as const)("철자만 다른 헤더는 %s 에서 나중 값 하나만 보낸다", async mode => {
+  it.each(["fetch", "xhr"] as const)("철자만 다른 헤더는 %s 에서 나중 값 하나만 보낸다", async (mode) => {
     const xhrHeaders = mockXHR(200, "{}");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
     await transports[mode]().request("/api", "POST", { headers: { "Content-Type": "application/json", "content-type": "text/plain", "X-A": "1", "x-a": null }, data: "a" });
     const sent = mode === "fetch" ? (global.fetch as jest.Mock).mock.calls[0][1].headers : xhrHeaders;
-    expect(Object.keys(sent).filter(k => k.toLowerCase() === "content-type")).toEqual(["content-type"]);
+    expect(Object.keys(sent).filter((k) => k.toLowerCase() === "content-type")).toEqual(["content-type"]);
     expect(sent["content-type"]).toBe("text/plain");
-    expect(Object.keys(sent).some(k => k.toLowerCase() === "x-a")).toBe(false);
+    expect(Object.keys(sent).some((k) => k.toLowerCase() === "x-a")).toBe(false);
   });
 
   it("Ajax 전역 헤더와 요청 헤더의 철자가 달라도 중복 전송하지 않는다", async () => {
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
     await new Ajax({ fetchMode: "fetch", headers: { Authorization: "global" } }).post("/api", { headers: { authorization: "request" } });
     const headers = (global.fetch as jest.Mock).mock.calls[0][1].headers;
-    expect(Object.keys(headers).filter(k => k.toLowerCase() === "authorization")).toEqual(["authorization"]);
+    expect(Object.keys(headers).filter((k) => k.toLowerCase() === "authorization")).toEqual(["authorization"]);
     expect(headers.authorization).toBe("request");
   });
 
@@ -222,7 +224,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
     expect(headers).not.toHaveProperty("Content-Type");
   });
 
-  it.each(["fetch", "xhr"] as const)("paramsSerializer 가 ? / & 로 시작해도 %s 에서 구분자가 겹치지 않는다", async mode => {
+  it.each(["fetch", "xhr"] as const)("paramsSerializer 가 ? / & 로 시작해도 %s 에서 구분자가 겹치지 않는다", async (mode) => {
     mockXHR(200, "{}");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
     await transports[mode]().request("/api?x=1", "GET", { params: { a: 1 }, paramsSerializer: () => "?a=1&b=2" });
@@ -300,7 +302,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
       expect((global.fetch as jest.Mock).mock.calls[0][0]).toBe("/api?b=2");
     });
 
-    it.each(["fetch", "xhr"] as const)("opts.url 변경은 baseUrl 을 적용해 %s 에 반영된다", async mode => {
+    it.each(["fetch", "xhr"] as const)("opts.url 변경은 baseUrl 을 적용해 %s 에 반영된다", async (mode) => {
       mockXHR(200, "{}");
       global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
       await new Ajax({ baseUrl: "/v1", fetchMode: mode }).get("/old", { beforeRequest: (o: any) => { o.url = "/new"; } });
@@ -328,7 +330,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
     });
   });
 
-  it.each([["onUploadProgress"], ["onDownloadProgress"]] as const)("fetchMode 가 fetch 이면 %s 는 xhr 사용을 안내하는 TypeError 로 거부한다", async name => {
+  it.each([["onUploadProgress"], ["onDownloadProgress"]] as const)("fetchMode 가 fetch 이면 %s 는 xhr 사용을 안내하는 TypeError 로 거부한다", async (name) => {
     mockXHR(200, "{}");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
     const ajax = new Ajax({ fetchMode: "fetch" });
@@ -437,7 +439,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
     });
   });
 
-  it.each(["fetch", "xhr"] as const)("typed array 본문은 %s 에서 원소를 순회하지 않고 raw 로 전송한다", async mode => {
+  it.each(["fetch", "xhr"] as const)("typed array 본문은 %s 에서 원소를 순회하지 않고 raw 로 전송한다", async (mode) => {
     mockXHR(200, "{}");
     global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
     const bytes = new Uint8Array([1, 2, 3]);
@@ -462,7 +464,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
   describe("rawBody", () => {
     const file = () => new File(["abc"], "a.png", { type: "image/png" });
 
-    it.each(["fetch", "xhr"] as const)("File 을 %s 에서 multipart 로 감싸지 않고 그대로 보낸다", async mode => {
+    it.each(["fetch", "xhr"] as const)("File 을 %s 에서 multipart 로 감싸지 않고 그대로 보낸다", async (mode) => {
       const xhrHeaders = mockXHR(200, "{}");
       global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
       const f = file();
@@ -473,25 +475,25 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
       expect(headers["Content-Type"]).toBe("image/png");
     });
 
-    it.each(["fetch", "xhr"] as const)("rawBody 는 %s 에서 기본 Content-Type 을 붙이지 않는다", async mode => {
+    it.each(["fetch", "xhr"] as const)("rawBody 는 %s 에서 기본 Content-Type 을 붙이지 않는다", async (mode) => {
       const xhrHeaders = mockXHR(200, "{}");
       global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
       await transports[mode]().request("/upload", "PUT", { data: file(), rawBody: true });
       const headers = mode === "fetch" ? (global.fetch as jest.Mock).mock.calls[0][1].headers : xhrHeaders;
-      expect(Object.keys(headers).some(k => k.toLowerCase() === "content-type")).toBe(false);
+      expect(Object.keys(headers).some((k) => k.toLowerCase() === "content-type")).toBe(false);
     });
 
-    it.each(["fetch", "xhr"] as const)("ArrayBuffer·문자열도 %s 에서 가공 없이 보낸다", async mode => {
+    it.each(["fetch", "xhr"] as const)("ArrayBuffer·문자열도 %s 에서 가공 없이 보낸다", async (mode) => {
       mockXHR(200, "{}");
       global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
       const buffer = new ArrayBuffer(4);
       await transports[mode]().request("/upload", "PUT", { data: buffer, rawBody: true });
       await transports[mode]().request("/upload", "PUT", { data: "{\"a\":1}", rawBody: true, headers: { "Content-Type": "application/json" } });
-      const bodies = mode === "fetch" ? (global.fetch as jest.Mock).mock.calls.map(c => c[1].body) : (XMLHttpRequest.prototype.send as jest.Mock).mock.calls.map(c => c[0]);
+      const bodies = mode === "fetch" ? (global.fetch as jest.Mock).mock.calls.map((c) => c[1].body) : (XMLHttpRequest.prototype.send as jest.Mock).mock.calls.map((c) => c[0]);
       expect(bodies).toEqual([buffer, "{\"a\":1}"]);
     });
 
-    it.each(["fetch", "xhr"] as const)("일반 객체는 %s 에서 TypeError 로 거부한다", async mode => {
+    it.each(["fetch", "xhr"] as const)("일반 객체는 %s 에서 TypeError 로 거부한다", async (mode) => {
       mockXHR(200, "{}");
       global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
       await expect(transports[mode]().request("/upload", "PUT", { data: { a: 1 }, rawBody: true })).rejects.toThrow(/rawBody/);
@@ -499,7 +501,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
       expect(XMLHttpRequest.prototype.send).not.toHaveBeenCalled();
     });
 
-    it.each(["fetch", "xhr"] as const)("rawBody 에 객체를 주면 %s 모두 로더·beforeRequest 없이 같은 TypeError 로 거부한다", async mode => {
+    it.each(["fetch", "xhr"] as const)("rawBody 에 객체를 주면 %s 모두 로더·beforeRequest 없이 같은 TypeError 로 거부한다", async (mode) => {
       mockXHR(200, "{}");
       global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
       const beforeRequest = jest.fn();
@@ -517,7 +519,7 @@ describe("Fetch/XHR 동작 일치와 오류 분류", () => {
       expect(document.querySelector(".daracl-cl")).toBeNull();
     });
 
-    it.each(["fetch", "xhr"] as const)("rawBody 가 없으면 단일 File 은 %s 에서 file 필드의 multipart(FormData)로 보낸다", async mode => {
+    it.each(["fetch", "xhr"] as const)("rawBody 가 없으면 단일 File 은 %s 에서 file 필드의 multipart(FormData)로 보낸다", async (mode) => {
       mockXHR(200, "{}");
       global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
       const single = file();

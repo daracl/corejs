@@ -21,14 +21,14 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Check version change and npm registry
         id: release
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const { readFileSync } = require('node:fs');
@@ -53,27 +53,38 @@ jobs:
             core.setOutput('publish', 'true');
             core.setOutput('tag', pkg.version.includes('-') ? 'next' : 'latest');
 
-      - uses: actions/setup-node@v4
+      # Node 를 먼저 준비하고 pnpm 을 설치한다(pnpm/action-setup v6 권장 순서).
+      # setup-node 는 packageManager(pnpm) 를 보고 캐시를 켜는데 그 시점에는 pnpm 이 없어 실패하므로 끈다.
+      - uses: actions/setup-node@v5
         if: steps.release.outputs.publish == 'true'
         with:
           node-version: 24.20.0
+          package-manager-cache: false
+
+      # pnpm 버전은 package.json 의 packageManager 를 따른다
+      - uses: pnpm/action-setup@v6
+        if: steps.release.outputs.publish == 'true'
+        with:
+          cache: true
 
       - name: Prepare npm and dependencies
         if: steps.release.outputs.publish == 'true'
+        # npm 은 패키징 검증과 배포(Trusted Publishing)에만 쓴다
         run: |
           npm install --global npm@12.2.1
-          npm ci
+          pnpm install --frozen-lockfile
 
       - name: Verify source and build contracts
         if: steps.release.outputs.publish == 'true'
         run: |
-          npm run verify
-          npm run test:scripts
-          npm audit --omit=dev
+          pnpm lint
+          pnpm run verify
+          pnpm run test:scripts
+          pnpm audit --prod
 
       - name: Verify release package
         if: steps.release.outputs.publish == 'true'
-        run: npm run test:package
+        run: pnpm run test:package
 
       - name: Publish with npm trusted publishing
         if: steps.release.outputs.publish == 'true'

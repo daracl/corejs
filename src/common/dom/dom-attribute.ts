@@ -10,7 +10,7 @@ export function eqAttributeValue(element: HTMLElement, attr: string, value: stri
  * @returns DaraElement
  */
 export function addAttr(el: HTMLElement, attrs: any) {
-  for (let key in attrs) {
+  for (const key in attrs) {
     // null·undefined 는 "null"/"undefined" 문자열 속성이 되지 않도록 건너뛴다
     if (attrs[key] === null || attrs[key] === undefined) continue;
     el.setAttribute(key, attrs[key]);

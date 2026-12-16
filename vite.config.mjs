@@ -1,6 +1,6 @@
-import { defineConfig } from 'vite';
-import path from 'path';
 import { fileURLToPath } from 'node:url';
+import path from 'path';
+import { defineConfig } from 'vite';
 import { commonConfig, createAssetFileNames, topBanner } from './vite.common.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -24,24 +24,23 @@ export default defineConfig(({ mode }) => {
         name: 'Daracl',
         formats: ['es', 'cjs'],
         fileName: (format) => {
-                    
           if (format === 'es') {
-            return isProd ? `index.min.js` : `index.js`;  
+            return isProd ? 'index.min.js' : 'index.js';
           }
 
           if (format === 'cjs') {
-            return isProd ? `index.min.cjs` : `index.cjs`;  
+            return isProd ? 'index.min.cjs' : 'index.cjs';
           }
 
           // es / cjs
           return isProd ? `index.min.${format}.js` : `index.${format}.js`;
-        }
+        },
       },
 
       rollupOptions: {
         output: {
           banner: topBanner,
-          assetFileNames: createAssetFileNames(isProd)
+          assetFileNames: createAssetFileNames(isProd),
         },
       },
     },

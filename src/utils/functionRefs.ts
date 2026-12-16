@@ -1,8 +1,8 @@
-import { isPlainObject } from "./isPlainObject";
+import { hasProperty } from "./hasProperty";
 import { isArray } from "./isArray";
 import { isFunction } from "./isFunction";
+import { isPlainObject } from "./isPlainObject";
 import { isString } from "./isString";
-import { hasProperty } from "./hasProperty";
 
 export type ErrorFactory = (message: string) => Error;
 export type FunctionRegistry = Record<string, (...args: never[]) => unknown>;
@@ -10,13 +10,12 @@ export const FUNCTION_REF_PREFIX = "@fn:";
 
 /** 컴포넌트 접두사를 붙이는 Error 생성 함수를 반환합니다. */
 export function createErrorFactory(prefix: string): ErrorFactory {
-  return message => new Error(`${prefix} ${message}`);
+  return (message) => new Error(`${prefix} ${message}`);
 }
 
 /** JSON 구문 오류를 지정한 Error 생성 함수로 전달합니다. */
-export function parseJson(json: string, createError: ErrorFactory = message => new Error(message)): unknown {
-  try { return JSON.parse(json); }
-  catch (error) { throw createError(`invalid JSON : ${(error as Error).message}`); }
+export function parseJson(json: string, createError: ErrorFactory = (message) => new Error(message)): unknown {
+  try { return JSON.parse(json); } catch (error) { throw createError(`invalid JSON : ${(error as Error).message}`); }
 }
 
 function walkConfig(value: unknown, visitor: (node: unknown, path: string) => { handled: boolean; value?: unknown }, startPath = ""): unknown {
@@ -55,7 +54,7 @@ export function stringifyWithFunctions(value: unknown, functions: FunctionRegist
 }
 
 /** @fn: 참조를 등록된 함수로 복원하며 상속된 함수 이름은 허용하지 않습니다. */
-export function restoreFunctions<T>(value: unknown, functions: FunctionRegistry = {}, createError: ErrorFactory = message => new Error(message), path = ""): T {
+export function restoreFunctions<T>(value: unknown, functions: FunctionRegistry = {}, createError: ErrorFactory = (message) => new Error(message), path = ""): T {
   return walkConfig(value, (node, at) => {
     if (!isString(node) || !node.startsWith(FUNCTION_REF_PREFIX)) return { handled: false };
     const name = node.slice(FUNCTION_REF_PREFIX.length);
@@ -65,7 +64,7 @@ export function restoreFunctions<T>(value: unknown, functions: FunctionRegistry 
 }
 
 /** 객체 설정 JSON을 해석하고 함수 참조를 복원합니다. */
-export function parseConfigJson<T>(json: string, functions: FunctionRegistry = {}, createError: ErrorFactory = message => new Error(message)): T {
+export function parseConfigJson<T>(json: string, functions: FunctionRegistry = {}, createError: ErrorFactory = (message) => new Error(message)): T {
   const config = restoreFunctions<unknown>(parseJson(json, createError), functions, createError);
   if (!isPlainObject(config)) throw createError("config JSON must be an object");
   return config as T;

@@ -12,10 +12,8 @@ describe("Ajax request options", () => {
     const beforeRequest = jest.fn();
     const beforeResponse = jest.fn();
     const controller = new AbortController();
-    const ajax = Ajax.create({ baseUrl: "/api", fetchMode: "xhr", enableDefaultLoader: true,
-      params: { locale: "ko", page: 1 }, beforeRequest, beforeResponse, signal: controller.signal });
-    const result = await ajax.post("/items#list", { fetchMode: "fetch", enableLoader: false,
-      credentials: "include", params: { page: 2 }, data: { name: "item" } });
+    const ajax = Ajax.create({ baseUrl: "/api", fetchMode: "xhr", enableDefaultLoader: true, params: { locale: "ko", page: 1 }, beforeRequest, beforeResponse, signal: controller.signal });
+    const result = await ajax.post("/items#list", { fetchMode: "fetch", enableLoader: false, credentials: "include", params: { page: 2 }, data: { name: "item" } });
     expect(global.fetch).toHaveBeenCalledWith("/api/items?locale=ko&page=2#list", expect.objectContaining({ credentials: "include", body: '{"name":"item"}' }));
     expect(result.config.signal).toBe(controller.signal);
     expect(beforeRequest).toHaveBeenCalledTimes(1);
@@ -34,7 +32,7 @@ describe("Ajax request options", () => {
     expect(container.querySelector(".daracl-cl")).toBeNull();
   });
 
-  it.each(["fetch", "xhr"] as const)("does not send an already aborted %s request", async mode => {
+  it.each(["fetch", "xhr"] as const)("does not send an already aborted %s request", async (mode) => {
     global.fetch = jest.fn();
     jest.spyOn(XMLHttpRequest.prototype, "open").mockImplementation(() => {});
     jest.spyOn(XMLHttpRequest.prototype, "setRequestHeader").mockImplementation(() => {});
@@ -61,10 +59,10 @@ describe("Ajax request options", () => {
 
   function mockXHR(status = 200, complete = true) {
     let instance: XMLHttpRequest;
-    jest.spyOn(XMLHttpRequest.prototype, "open").mockImplementation(function(this: XMLHttpRequest) { instance = this; });
+    jest.spyOn(XMLHttpRequest.prototype, "open").mockImplementation(function (this: XMLHttpRequest) { instance = this; });
     jest.spyOn(XMLHttpRequest.prototype, "setRequestHeader").mockImplementation(() => {});
     jest.spyOn(XMLHttpRequest.prototype, "getAllResponseHeaders").mockReturnValue("");
-    const send = jest.spyOn(XMLHttpRequest.prototype, "send").mockImplementation(function(this: XMLHttpRequest) {
+    const send = jest.spyOn(XMLHttpRequest.prototype, "send").mockImplementation(function (this: XMLHttpRequest) {
       if (!complete) return;
       Object.defineProperties(this, { readyState: { value: 4 }, status: { value: status }, responseText: { value: '{"value":1}' } });
       this.onreadystatechange!(new Event("readystatechange"));
@@ -100,16 +98,16 @@ describe("Ajax request options", () => {
     expect(remove).toHaveBeenCalledWith("abort", expect.any(Function));
   });
 
-  it.each(["fetch", "xhr"] as const)("supports custom status validation in %s", async mode => {
+  it.each(["fetch", "xhr"] as const)("supports custom status validation in %s", async (mode) => {
     global.fetch = jest.fn().mockResolvedValue(response(404));
     mockXHR(404);
     const transport = mode === "fetch" ? new FetchAjax({}) : new XHRAjax({});
-    await expect(transport.request("/api", "GET", { validateStatus: status => status === 404 })).resolves.toMatchObject({ status: 404 });
+    await expect(transport.request("/api", "GET", { validateStatus: (status) => status === 404 })).resolves.toMatchObject({ status: 404 });
     await expect(transport.request("/api", "GET", {})).rejects.toMatchObject({ type: "http", status: 404 });
   });
 
   it("rejects unsupported cookie omission in XHR explicitly", async () => {
-    await expect(new XHRAjax({}).request("/api", "GET", { credentials: "omit" })).rejects.toThrow('requires fetch');
+    await expect(new XHRAjax({}).request("/api", "GET", { credentials: "omit" })).rejects.toThrow("requires fetch");
   });
 
   it("hides the loader when a response callback throws", async () => {

@@ -1,6 +1,6 @@
-import path from 'path';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import path from 'path';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const packageJson = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
@@ -11,7 +11,6 @@ export const topBanner = `/*!
 * Licensed ${packageJson.license}
 */`;
 
-
 const moduleName = 'daracl.core';
 
 export const MODULE_NAME = moduleName;
@@ -19,7 +18,7 @@ export const MODULE_NAME = moduleName;
 /** 공통 asset 설정 */
 export const createAssetFileNames = (isProd) => {
   return (assetInfo) => {
-    if (assetInfo.names.some(name => name.endsWith('.css'))) {
+    if (assetInfo.names.some((name) => name.endsWith('.css'))) {
       return isProd ? `${MODULE_NAME}.min.[ext]` : `${MODULE_NAME}.[ext]`;
     }
     return 'assets/[name].[ext]';

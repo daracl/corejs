@@ -1,10 +1,10 @@
-import { compareValues, sortRows, createMatcher, matchRow, highlightSingleMatch, formatDate, formatNumber, formatValue, computeSummary, calcSummary, escapeCellValue, parseClipboard, toTsv, parseTsv, getPagingInfo, getPagingParamToPagingInfo } from "../../src/utils";
+import { calcSummary, compareValues, computeSummary, createMatcher, escapeCellValue, formatDate, formatNumber, formatValue, getPagingInfo, getPagingParamToPagingInfo, highlightSingleMatch, matchRow, parseClipboard, parseTsv, sortRows, toTsv } from "../../src/utils";
 
 describe("추출한 정렬·검색·포맷·페이징", () => {
   it("다중 필드로 안정 정렬하고 null 위치와 원본을 보존한다", () => {
     const source = [{ id: "a", rank: 1 }, { id: "b", rank: 1 }, { id: "c", rank: null }, { id: "d", rank: 2 }];
-    expect(sortRows(source, [{ field: "rank", direction: "desc" }], true).map(row => row.id)).toEqual(["d", "a", "b", "c"]);
-    expect(source.map(row => row.id)).toEqual(["a", "b", "c", "d"]);
+    expect(sortRows(source, [{ field: "rank", direction: "desc" }], true).map((row) => row.id)).toEqual(["d", "a", "b", "c"]);
+    expect(source.map((row) => row.id)).toEqual(["a", "b", "c", "d"]);
     expect(compareValues(undefined, 1, false)).toBe(-1);
     expect(compareValues(undefined, null)).toBe(0);
     expect(sortRows([{ a: 1, b: 1 }, { a: 1, b: 2 }], [{ field: "a", direction: "asc" }, { field: "b", direction: "desc" }])[0].b).toBe(2);
@@ -41,7 +41,7 @@ describe("추출한 정렬·검색·포맷·페이징", () => {
     const rows = [{ n: 1 }, { n: "3" }, { n: 5 }, { n: NaN }];
     expect(computeSummary(rows, "n", "average")).toBe(3);
     expect(computeSummary(rows, "n", "count")).toBe(4);
-    expect(computeSummary(rows, "n", items => items.length)).toBe(4);
+    expect(computeSummary(rows, "n", (items) => items.length)).toBe(4);
     expect(computeSummary([{ n: "3" }], "n", "min")).toBeNull();
     expect(computeSummary(Array.from({ length: 150000 }, (_, n) => ({ n })), "n", "max")).toBe(149999);
     expect(calcSummary(rows, "avg", "n")).toBe(3);

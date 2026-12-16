@@ -1,13 +1,13 @@
-import { isNil } from "./isNil";
-import { isNumber } from "./typeChecks";
 import { isFunction } from "./isFunction";
-import { toNumber, formatNumber } from "./number";
-import { leftPad, escapeHTML } from "./str";
+import { isNil } from "./isNil";
+import { formatNumber, toNumber } from "./number";
 import { escapeRegExp, maxRegexTextLength } from "./regex";
+import { escapeHTML, leftPad } from "./str";
+import { isNumber } from "./typeChecks";
 
-export interface SortOption { field: string; direction: "asc" | "desc"; }
-export interface SearchOptions { matchCase?: boolean; matchWholeWord?: boolean; useRegex?: boolean; }
-export interface DisplayFormat { type: "number" | "currency" | "date"; format?: string; prefix?: string; suffix?: string; locale?: string; }
+export interface SortOption { field: string; direction: "asc" | "desc" }
+export interface SearchOptions { matchCase?: boolean; matchWholeWord?: boolean; useRegex?: boolean }
+export interface DisplayFormat { type: "number" | "currency" | "date"; format?: string; prefix?: string; suffix?: string; locale?: string }
 export type SummaryExpression<T> = "sum" | "average" | "min" | "max" | "count" | ((rows: T[]) => unknown);
 
 /** 숫자끼리는 숫자, 그 외에는 문자열로 비교합니다. nullsLast는 방향과 무관합니다. */
@@ -47,12 +47,12 @@ export function createMatcher(keyword: string, options: SearchOptions = {}): (te
       maxTextLength = maxRegexTextLength(keyword);
     } catch { /* 리터럴 검색으로 대체합니다. */ }
   }
-  return text => (maxTextLength > 0 && text.length <= maxTextLength ? regexp : literal).test(text);
+  return (text) => (maxTextLength > 0 && text.length <= maxTextLength ? regexp : literal).test(text);
 }
 
 /** 지정한 필드 중 하나라도 검색 조건과 일치하는지 검사합니다. */
 export function matchRow(row: object, fields: readonly string[], matcher: (text: string) => boolean): boolean {
-  return fields.some(field => {
+  return fields.some((field) => {
     const value = (row as Record<string, unknown>)[field];
     return !isNil(value) && matcher(String(value));
   });
@@ -70,7 +70,7 @@ export function highlightSingleMatch(text: string, match: { start: number; end: 
 export function formatDate(date: Date, pattern: string): string {
   const pad = (value: number) => leftPad(value, 2);
   const tokens: Record<string, string> = { YYYY: String(date.getFullYear()), MM: pad(date.getMonth() + 1), DD: pad(date.getDate()), HH: pad(date.getHours()), mm: pad(date.getMinutes()), ss: pad(date.getSeconds()) };
-  return pattern.replace(/YYYY|MM|DD|HH|mm|ss/g, token => tokens[token]);
+  return pattern.replace(/YYYY|MM|DD|HH|mm|ss/g, (token) => tokens[token]);
 }
 
 /** 숫자·통화·날짜 표시 형식을 적용합니다. 변환 실패 시 원래 문자열을 반환합니다. */

@@ -52,7 +52,7 @@ describe("isFunction", () => {
 
   it("generator와 bind 함수도 함수로 판별한다", () => {
     expect(isFunction(function* () { yield 1; })).toBe(true);
-    expect(isFunction((function () {}).bind(null))).toBe(true);
+    expect(isFunction(function () {}.bind(null))).toBe(true);
   });
 
   it("Function.prototype을 상속한 일반 객체는 함수가 아니다", () => {

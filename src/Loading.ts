@@ -1,4 +1,4 @@
-import { LoadingOptions } from "./types/LoadingOptions";
+import type { LoadingOptions } from "./types/LoadingOptions";
 import { isBlank, objectDeepMerge, sanitizeHtml } from "./utils";
 
 const THEMES = ["auto", "light", "dark"];
@@ -12,7 +12,6 @@ function isSafeImageUrl(url: string): boolean {
   const name = scheme[1].toLowerCase();
   return name === "http" || name === "https" || name === "blob" || (name === "data" && /^data:image\//i.test(value));
 }
-
 
 // 외형은 고정 CSS로 등록하며 사용자 입력을 스타일시트 문자열에 삽입하지 않는다.
 const LOADING_CSS = `
@@ -120,13 +119,12 @@ interface LoadingGroup {
 // 선택자 문자열이 달라도 같은 DOM 컨테이너라면 하나의 화면을 공유합니다.
 const loadingGroups = new WeakMap<HTMLElement, LoadingGroup>();
 
-
-let G_LOADING_IDX =0;
+let G_LOADING_IDX = 0;
 
 // 기본 배경색은 테마 색(surface)을 따른다. 사용자가 지정한 값이면 그대로 쓴다.
 const DEFAULT_BG_COLOR = "var(--daracl-loading-backdrop, #ffffff)";
 
-let defaultOptions:Required<LoadingOptions> = {
+let defaultOptions: Required<LoadingOptions> = {
   //  사라지는 시간
   timeout: -1,
 
@@ -161,7 +159,6 @@ let defaultOptions:Required<LoadingOptions> = {
  */
 
 export class Loading {
-
   private selector: string;
   private containerNode: HTMLElement | null;
   private loadingElement: HTMLElement | null;
@@ -173,9 +170,8 @@ export class Loading {
   private group?: LoadingGroup;
   private startedAt = 0;
 
-  constructor(selector: string | HTMLElement | null | undefined, options : LoadingOptions = {}) {
-
-    if(isBlank(selector)){
+  constructor(selector: string | HTMLElement | null | undefined, options: LoadingOptions = {}) {
+    if (isBlank(selector)) {
       selector = "body";
     }
 
@@ -240,7 +236,7 @@ export class Loading {
     if (!group || !renderer || !element) return;
     const members = Array.from(group.members);
     const image = element.querySelector(".daracl-cl-image");
-    const enableTime = members.some(member => member.options.enableTime);
+    const enableTime = members.some((member) => member.options.enableTime);
     let time = element.querySelector<HTMLElement>(".daracl-cl-time");
     if (enableTime && !time) {
       time = document.createElement("div");
@@ -251,7 +247,7 @@ export class Loading {
     if (enableTime && time) {
       const counter = time;
       const update = () => {
-        const start = Math.min(...members.filter(member => member.options.enableTime).map(member => member.startedAt));
+        const start = Math.min(...members.filter((member) => member.options.enableTime).map((member) => member.startedAt));
         counter.textContent = String(Math.floor((Date.now() - start) / 1000));
       };
       window.clearInterval(renderer.intervalId);
@@ -263,7 +259,7 @@ export class Loading {
       renderer.intervalId = undefined;
     }
     const button = element.querySelector(".daracl-cl-btn");
-    if (members.some(member => member.options.enableCancelButton)) {
+    if (members.some((member) => member.options.enableCancelButton)) {
       if (!button) {
         const wrapper = document.createElement("div");
         wrapper.className = "daracl-cl-actions";
@@ -277,7 +273,7 @@ export class Loading {
       }
     } else button?.parentElement?.remove();
     // 콘텐츠는 현재 참여자 중 마지막으로 지정한 값을 표시합니다. 외형은 최초 생성자 설정을 유지합니다.
-    const content = members.filter(member => member.options.content).pop()?.options.content ?? "";
+    const content = members.filter((member) => member.options.content).pop()?.options.content ?? "";
     if (content) renderer.renderContent(content);
     else element.querySelector(".daracl-cl-content")?.remove();
   }
@@ -314,12 +310,11 @@ export class Loading {
     counter.textContent = `진행 중 요청: ${count}`;
   }
 
-  
   /**
    * show loading module
    * @public
    */
-  public show (){
+  public show() {
     const containerNode = this.containerNode;
     if (!containerNode) return;
 
@@ -351,7 +346,7 @@ export class Loading {
     const theme = THEMES.includes(opts.theme) ? opts.theme : "auto";
 
     let zIndex = opts.zIndex;
-    if(defaultOptions.zIndex == opts.zIndex){
+    if (defaultOptions.zIndex == opts.zIndex) {
       zIndex += ++G_LOADING_IDX;
     }
 
@@ -398,14 +393,13 @@ export class Loading {
     this.updateSharedOptions();
   };
 
-  
   /**
    * set display content
    *
    * @public
-   * @param {string} content 
+   * @param {string} content
    */
-  public setContent (content: string){
+  public setContent(content: string) {
     if (!this.containerNode) return;
     this.options.content = content;
     this.renderContent(content);
@@ -427,21 +421,20 @@ export class Loading {
     existing.replaceChildren(sanitizeHtml(content));
   };
 
-  
   /**
    * hide loading module
    *
    * @public
-   * @param {?boolean} [flag] 
+   * @param {?boolean} [flag]
    */
-  public hide (flag?: boolean){
+  public hide(flag?: boolean) {
     const group = this.group;
     if (!group || !group.members.delete(this)) return;
     window.clearTimeout(this.timeoutId);
     this.timeoutId = undefined;
     if (flag !== false && instanceMap[this.selector] === this) {
       delete instanceMap[this.selector];
-      const replacement = Array.from(group?.members ?? []).find(member => member.selector === this.selector);
+      const replacement = Array.from(group?.members ?? []).find((member) => member.selector === this.selector);
       if (replacement) instanceMap[this.selector] = replacement;
     }
     if (group?.members.size) {
@@ -466,13 +459,12 @@ export class Loading {
     renderer.group = undefined;
   };
 
-  
   /**
    * destroy loading instance
    *
    * @public
    * @static
-   * @param {string} selector 
+   * @param {string} selector
    */
   public static destroy(selector: string) {
     if (instanceMap[selector]) {

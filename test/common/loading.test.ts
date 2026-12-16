@@ -82,7 +82,6 @@ describe("Loading 공유 화면 수명주기", () => {
   });
 });
 
-
 describe("Loading positioning", () => {
   it.each(["body", "html", "body:first-of-type", document.body, document.documentElement, null])("uses fixed for document target %s without changing its position", (target) => {
     const container = target === "html" || target === document.documentElement ? document.documentElement : document.body;
@@ -127,7 +126,6 @@ describe("Loading positioning", () => {
     }
   });
 });
-
 
 describe("Loading 파일 내 CSS", () => {
   afterEach(() => { Loading.destroy("body"); jest.restoreAllMocks(); });

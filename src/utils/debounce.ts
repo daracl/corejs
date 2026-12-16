@@ -7,7 +7,7 @@ export interface DebouncedFunction<Args extends unknown[], Context> {
 export function debounce<Args extends unknown[], Context>(callback: (this: Context, ...args: Args) => void, delay: number): DebouncedFunction<Args, Context> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const cancel = () => { clearTimeout(timer); timer = undefined; };
-  const debounced = function(this: Context, ...args: Args): void {
+  const debounced = function (this: Context, ...args: Args): void {
     cancel();
     if (delay < 1) { callback.apply(this, args); return; }
     timer = setTimeout(() => { timer = undefined; callback.apply(this, args); }, delay);

@@ -20,7 +20,7 @@
 
 ## 실행
 
-프로젝트 루트에서 실행한다. 하네스는 의존성을 자동 설치하지 않는다. 설치는 npm ci로 수행하며, Node/npm 기준과 보안 개선 결과는 [BUILD_SECURITY_REVIEW.md](BUILD_SECURITY_REVIEW.md)에 정리했다.
+프로젝트 루트에서 실행한다. 하네스는 의존성을 자동 설치하지 않는다. 설치는 `pnpm install --frozen-lockfile`로 수행하며, Node/npm 기준과 보안 개선 결과는 [BUILD_SECURITY_REVIEW.md](BUILD_SECURITY_REVIEW.md)에 정리했다.
 
 ```powershell
 node scripts/harness.mjs audit
@@ -32,10 +32,10 @@ node scripts/harness.mjs test test/ajax/options.test.ts
 node scripts/harness.mjs build
 node scripts/harness.mjs verify
 node scripts/harness.mjs prune --keep=5
-npm run clean:results
+pnpm run clean:results
 node --test scripts/harness.test.mjs
-npm run test:scripts
-npm run test:package
+pnpm run test:scripts
+pnpm run test:package
 ```
 
 `verify`는 점검 → 타입 검사 → 전체 Jest → 네 가지 Vite 빌드 → 선언 생성 → 최소 소비자 ESM 번들 검증 순서로 진행하며 실패하면 중단한다. 오류는 종료 코드 1, 경고는 보고하고 계속한다. SCSS 훅은 편집과 무관한 파일·잘못된 JSON 입력에서는 종료 코드 0, 컴파일 오류에서는 2를 반환한다.
@@ -47,8 +47,8 @@ npm run test:package
 | 방법 | 동작 |
 | --- | --- |
 | 자동 정리 | `build`·`verify`·`test:package`가 시작할 때 **7일**이 지난 항목을 삭제하고 정리한 개수·용량을 출력한다. `DARACL_RESULTS_RETENTION_DAYS=14`로 기간을 바꾸고 `0` 또는 `off`로 끈다. 정리에 실패해도 빌드·검증은 계속한다. |
-| `npm run clean:results` | 7일이 지난 항목 삭제. `node scripts/clean-results.mjs --days=N`으로 기간 지정 |
-| `npm run clean:results:all` | 전체 삭제(`--all`). `--all`과 `--days`는 함께 쓸 수 없다 |
+| `pnpm run clean:results` | 7일이 지난 항목 삭제. `node scripts/clean-results.mjs --days=N`으로 기간 지정 |
+| `pnpm run clean:results:all` | 전체 삭제(`--all`). `--all`과 `--days`는 함께 쓸 수 없다 |
 | `node scripts/clean-results.mjs --dry-run` | 삭제하지 않고 대상과 용량만 출력(`--days`, `--all`과 조합 가능) |
 | `node scripts/harness.mjs prune [--keep=N]` | `harness/run-*`만 최근 N개(기본 5개) 남기고 삭제 |
 
@@ -70,9 +70,9 @@ schtasks /Create /SC WEEKLY /D MON /ST 09:00 /TN "corejs-clean-results" /TR "nod
 
 `build`와 `verify`는 실행할 때마다 `test-results/harness/run-*`에 산출물 폴더를 새로 만들고 자동으로 지우지 않는다(`test-results/`는 Git 추적 대상이 아니다). `prune [--keep=N]`은 가장 최근 N개(기본 5개)를 남기고 오래된 `run-*` 폴더만 삭제하며, 링크이거나 `run-*` 형식이 아닌 항목은 건드리지 않는다.
 
-`npm run verify`로 같은 검증을 실행할 수 있다. `test:package`는 별도 검증으로, prepack을 실행해 dist를 다시 생성하고 test-results에 패키지와 소비자 프로젝트를 만든다. publish는 실행하지 않는다.
+`pnpm run verify`로 같은 검증을 실행할 수 있다. `test:package`는 별도 검증으로, prepack을 실행해 dist를 다시 생성하고 test-results에 패키지와 소비자 프로젝트를 만든다. publish는 실행하지 않는다.
 
-`npm run build`는 전체 배포 파일을 생성하는 최적화된 실행기다. 상세 구조와 전후 측정 결과는 [BUILD_PERFORMANCE.md](BUILD_PERFORMANCE.md)에 정리했다.
+`pnpm run build`는 전체 배포 파일을 생성하는 최적화된 실행기다. 상세 구조와 전후 측정 결과는 [BUILD_PERFORMANCE.md](BUILD_PERFORMANCE.md)에 정리했다.
 
 ## 공통 기준과 corejs의 차이
 

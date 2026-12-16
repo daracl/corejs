@@ -1,9 +1,9 @@
-import { isUndefined } from "./isUndefined";
-import { isArray } from "./isArray";
-import { isPlainObject } from "./isPlainObject";
-import { isFunction } from "./isFunction";
-import { isString } from "./isString";
 import { deepCopy } from "./deepCopy";
+import { isArray } from "./isArray";
+import { isFunction } from "./isFunction";
+import { isPlainObject } from "./isPlainObject";
+import { isString } from "./isString";
+import { isUndefined } from "./isUndefined";
 import { isBoolean } from "./typeChecks";
 
 /** JSON 직렬화 규칙으로 복사합니다. undefined 자체는 그대로 반환합니다. */
@@ -14,7 +14,7 @@ export function cloneJson<T>(value: T): T {
 /** 함수는 보존하고 객체·배열의 undefined는 제외하는 설정 복사입니다. */
 export function cloneConfig<T>(value: T): T {
   if (isFunction(value)) return value;
-  if (isArray(value)) return value.filter(item => !isUndefined(item)).map(item => cloneConfig(item)) as T;
+  if (isArray(value)) return value.filter((item) => !isUndefined(item)).map((item) => cloneConfig(item)) as T;
   if (isPlainObject(value)) {
     const result = {};
     for (const [key, item] of Object.entries(value as object)) {
@@ -47,7 +47,7 @@ export function sameValue(a: unknown, b: unknown): boolean {
       return la.length === ra.length && la.every((item, index) => compare(item, ra[index]));
     }
     const lo = left as Record<string, unknown>, ro = right as Record<string, unknown>;
-    return [...new Set([...Object.keys(lo), ...Object.keys(ro)])].every(key => compare(
+    return [...new Set([...Object.keys(lo), ...Object.keys(ro)])].every((key) => compare(
       Object.prototype.hasOwnProperty.call(lo, key) ? lo[key] : undefined,
       Object.prototype.hasOwnProperty.call(ro, key) ? ro[key] : undefined,
     ));

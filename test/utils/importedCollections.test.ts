@@ -50,7 +50,7 @@ describe("추출한 공통 컬렉션·설정 유틸리티", () => {
     expect(utils.isSequential([1.5, 2.5])).toBe(false);
     expect(utils.arrayEquals([1, 2, 1], [2, 1, 1], true)).toBe(true);
     expect(utils.arrayEquals([1, 2, 1], [2, 2, 1], true)).toBe(false);
-    expect(utils.arrayEquals([{ id: 1 }], [{ id: 1 }], false, value => value.id)).toBe(true);
+    expect(utils.arrayEquals([{ id: 1 }], [{ id: 1 }], false, (value) => value.id)).toBe(true);
     expect(utils.arrayEquals([NaN], [NaN], true)).toBe(false);
   });
 
@@ -137,7 +137,7 @@ describe("추출한 공통 컬렉션·설정 유틸리티", () => {
   it("debounce는 마지막 this·인자만 사용하고 cancel로 정리한다", () => {
     jest.useFakeTimers();
     const events: string[] = [];
-    const fn = utils.debounce(function(this: { prefix: string }, value: number) { events.push(`${this.prefix}${value}`); }, 10);
+    const fn = utils.debounce(function (this: { prefix: string }, value: number) { events.push(`${this.prefix}${value}`); }, 10);
     fn.call({ prefix: "a" }, 1);
     fn.call({ prefix: "b" }, 2);
     jest.advanceTimersByTime(10);

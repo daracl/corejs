@@ -1,4 +1,3 @@
-
 /**
  * keyboard event key
  *
@@ -15,7 +14,7 @@ export function keyboardEventKey(e: KeyboardEvent): string {
  * @param e Event
  * @returns
  */
-export function eventKeyCode (e: Event): number | undefined {
+export function eventKeyCode(e: Event): number | undefined {
   const evt = e as KeyboardEvent & { keyCode?: number; which?: number };
 
   if (typeof evt.keyCode === "number" && evt.keyCode > 0) {
@@ -28,7 +27,6 @@ export function eventKeyCode (e: Event): number | undefined {
 
   return undefined;
 };
-
 
 /**
  * shift key check

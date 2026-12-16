@@ -1,4 +1,4 @@
-import { createHTMLElement, hasClass, resolveClassName, normalizeCssLength, createClassNamer, templateToElement, isElement, isHTMLElement, isVisible, resolveScrollElement, measureScrollTarget, resolveScrollTarget, getBrowserSize, getScrollPosition, outerLayerPosition, innerLayerPosition, isEsc, isPrimaryPointer, isMouseMoved, isSafeUrl, sanitizeHtml, writeClipboard, downloadText, downloadUrl, svgToDataURL, serializeSvg } from "../../src/utils";
+import { createClassNamer, createHTMLElement, downloadText, downloadUrl, getBrowserSize, getScrollPosition, hasClass, innerLayerPosition, isElement, isEsc, isHTMLElement, isMouseMoved, isPrimaryPointer, isSafeUrl, isVisible, measureScrollTarget, normalizeCssLength, outerLayerPosition, resolveClassName, resolveScrollElement, resolveScrollTarget, sanitizeHtml, serializeSvg, svgToDataURL, templateToElement, writeClipboard } from "../../src/utils";
 
 describe("추출한 DOM·브라우저 유틸리티", () => {
   const clipboardDescriptor = Object.getOwnPropertyDescriptor(navigator, "clipboard");

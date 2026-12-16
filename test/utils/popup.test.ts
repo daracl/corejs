@@ -71,7 +71,7 @@ describe("popup", () => {
     expect((window.open as jest.Mock).mock.calls[0][2]).toContain("top=-840");
   });
 
-  it.each(["MSIE 10.0", "Trident/7.0"])("IE 화면 좌표와 상단 제한을 반영한다: %s", userAgent => {
+  it.each(["MSIE 10.0", "Trident/7.0"])("IE 화면 좌표와 상단 제한을 반영한다: %s", (userAgent) => {
     jest.spyOn(window.navigator, "userAgent", "get").mockReturnValue(userAgent);
     jest.spyOn(window, "screen", "get").mockReturnValue({ availWidth: 1920, availHeight: 1080, availLeft: -1920, availTop: -1080 } as unknown as Screen);
     expect(popupPosition(800, 1200)).toEqual({ left: 560, top: 0 });

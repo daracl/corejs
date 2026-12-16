@@ -56,7 +56,7 @@ describe("AjaxError 와 URL 처리", () => {
     });
 
     it("xhr: Error 이고 status/response(data, headers)와 기존 필드를 가진다", async () => {
-      mockXHR(xhr => respondXHR(xhr, 500, body));
+      mockXHR((xhr) => respondXHR(xhr, 500, body));
       const error = await rejection(new XHRAjax({}).request("/api", "GET", { responseType: "json" }));
       expect(error).toBeInstanceOf(AjaxError);
       expect(error).toMatchObject({ type: "http", status: 500, responseText: body });
@@ -64,9 +64,9 @@ describe("AjaxError 와 URL 처리", () => {
       expect(error.response.headers).toEqual({ "content-type": "application/json" });
     });
 
-    it.each(["fetch", "xhr"] as const)("%s: JSON 이 아닌 오류 본문은 response.data 가 undefined", async mode => {
+    it.each(["fetch", "xhr"] as const)("%s: JSON 이 아닌 오류 본문은 response.data 가 undefined", async (mode) => {
       global.fetch = jest.fn().mockResolvedValue(fetchResponse(502, "<html>bad gateway</html>"));
-      mockXHR(xhr => respondXHR(xhr, 502, "<html>bad gateway</html>"));
+      mockXHR((xhr) => respondXHR(xhr, 502, "<html>bad gateway</html>"));
       const transport = mode === "fetch" ? new FetchAjax({}) : new XHRAjax({});
       const error = await rejection(transport.request("/api", "GET", { responseType: "json" }));
       expect(error.response.data).toBeUndefined();
@@ -90,13 +90,13 @@ describe("AjaxError 와 URL 처리", () => {
     });
 
     it("xhr 네트워크 오류는 기본 문구를 쓴다", async () => {
-      mockXHR(xhr => xhr.onerror!(new ProgressEvent("error")));
+      mockXHR((xhr) => xhr.onerror!(new ProgressEvent("error")));
       const error = await rejection(new XHRAjax({}).request("/api", "GET", {}));
       expect(error).toMatchObject({ type: "network", message: "Network Error" });
     });
 
     it("xhr 타임아웃은 시간을 포함한 문구를 쓴다", async () => {
-      mockXHR(xhr => xhr.ontimeout!(new ProgressEvent("timeout")));
+      mockXHR((xhr) => xhr.ontimeout!(new ProgressEvent("timeout")));
       const error = await rejection(new XHRAjax({}).request("/api", "GET", { timeout: 3000 }));
       expect(error).toMatchObject({ type: "timeout", message: "timeout of 3000ms exceeded" });
     });
@@ -147,9 +147,9 @@ describe("AjaxError 와 URL 처리", () => {
       expect((global.fetch as jest.Mock).mock.calls[0][0]).toBe("/api?a=1&d=0&e=false");
     });
 
-    it.each(["fetch", "xhr"] as const)("%s: paramsSerializer 가 있으면 그것으로 직렬화한다", async mode => {
+    it.each(["fetch", "xhr"] as const)("%s: paramsSerializer 가 있으면 그것으로 직렬화한다", async (mode) => {
       global.fetch = jest.fn().mockResolvedValue(fetchResponse(200, "{}"));
-      mockXHR(xhr => respondXHR(xhr, 200, "{}"));
+      mockXHR((xhr) => respondXHR(xhr, 200, "{}"));
       const paramsSerializer = jest.fn((params: Record<string, unknown>) => `ids=${(params.ids as string[]).join(",")}`);
       await new Ajax({ fetchMode: mode, paramsSerializer }).get("/api", { params: { ids: ["a", "b"] } });
       expect(paramsSerializer).toHaveBeenCalledWith({ ids: ["a", "b"] });

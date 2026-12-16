@@ -1,15 +1,15 @@
-import { addClass, styleClassSplit, addStyleCss } from "../common/dom/dom-style";
+import { addClass, addStyleCss, styleClassSplit } from "../common/dom/dom-style";
 import { getElementRect } from "../common/dom/dom-utils";
 import { isFunction } from "./isFunction";
-import { isHTMLElement } from "./typeChecks";
-import { camelToKebab } from "./stringUtils";
 import { clamp } from "./number";
+import { camelToKebab } from "./stringUtils";
+import { isHTMLElement } from "./typeChecks";
 
 export type ElementAttributes = Record<string, string | number | boolean | null | undefined | Record<string, unknown>>;
 
 /** 공백으로 구분된 클래스 중 하나라도 포함하는지 검사합니다. */
 export function hasClass(element: Element, className: string): boolean {
-  return styleClassSplit(className).some(name => element.classList.contains(name));
+  return styleClassSplit(className).some((name) => element.classList.contains(name));
 }
 
 /** 크기가 있고 visibility가 hidden이 아닌 요소인지 검사합니다. */
@@ -57,22 +57,21 @@ export function resolveClassName<T>(value: string | ((params?: T) => string) | u
 
 /** 스크롤바 포함 여부에 따라 브라우저의 사용 가능한 크기를 반환합니다. */
 export function getBrowserSize(usableSize = true): { width: number; height: number } {
-  return usableSize ? { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight }
+  return usableSize
+    ? { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight }
     : { width: window.innerWidth, height: window.innerHeight };
 }
 
 /** 페이지의 현재 스크롤 좌표를 반환합니다. */
 export function getScrollPosition(): { top: number; left: number } {
-  return { top: window.pageYOffset ?? (document.documentElement.scrollTop || document.body.scrollTop || 0),
-    left: window.pageXOffset ?? (document.documentElement.scrollLeft || document.body.scrollLeft || 0) };
+  return { top: window.pageYOffset ?? (document.documentElement.scrollTop || document.body.scrollTop || 0), left: window.pageXOffset ?? (document.documentElement.scrollLeft || document.body.scrollLeft || 0) };
 }
 
 /** 페이지 좌표의 레이어가 화면을 벗어나지 않도록 위치를 조정합니다. */
 export function outerLayerPosition(layer: HTMLElement, position: { x: number; y: number }): { top: number; left: number } {
   const scroll = getScrollPosition(), rect = getElementRect(layer), view = getBrowserSize();
   const bottom = scroll.top + view.height, right = scroll.left + view.width;
-  return { top: Math.max(0, position.y + rect.height + 5 > bottom ? bottom - rect.height - 5 : position.y),
-    left: Math.max(0, position.x + rect.width > right ? position.x - rect.width : position.x) };
+  return { top: Math.max(0, position.y + rect.height + 5 > bottom ? bottom - rect.height - 5 : position.y), left: Math.max(0, position.x + rect.width > right ? position.x - rect.width : position.x) };
 }
 
 /** 컨테이너 내 팝업의 크기·위치를 대상 요소와 viewport 기준으로 계산합니다. */
@@ -83,7 +82,7 @@ export function innerLayerPosition(container: HTMLElement, target: HTMLElement, 
   return { top: top - parent.top, left: rect.left - parent.left, height, width: rect.width };
 }
 
-export interface ScrollTarget { element?: HTMLElement; top: number; bottom: number; }
+export interface ScrollTarget { element?: HTMLElement; top: number; bottom: number }
 const isPageRoot = (element: Element): boolean => element === document.body || element === document.documentElement;
 
 /** 요소·가까운 선택자·스크롤 가능한 상위 요소 순으로 스크롤 대상을 정합니다. */
@@ -139,5 +138,5 @@ export function isSafeUrl(url: string): boolean {
 
 /** 접두사가 붙은 클래스 이름 생성 함수를 반환합니다. */
 export function createClassNamer(prefix: string): (...names: string[]) => string {
-  return (...names) => names.flatMap(styleClassSplit).map(name => `${prefix}-${name}`).join(" ");
+  return (...names) => names.flatMap(styleClassSplit).map((name) => `${prefix}-${name}`).join(" ");
 }

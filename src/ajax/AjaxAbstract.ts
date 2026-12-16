@@ -1,7 +1,8 @@
-import { AjaxOptions, GlobalAjaxOptions } from "../types/web/AjaxOptions";
-import { isArray, isFormData, isObject, joinUrl, objectToQueryString } from "../utils";
 import type { Loading } from "../Loading";
-import { AjaxError, AjaxErrorResponse, AjaxErrorType } from "./AjaxError";
+import type { AjaxOptions, GlobalAjaxOptions } from "../types/web/AjaxOptions";
+import type { AjaxErrorResponse, AjaxErrorType } from "./AjaxError";
+import { isArray, isFormData, isObject, joinUrl, objectToQueryString } from "../utils";
+import { AjaxError } from "./AjaxError";
 
 /**
  * Ajax 클래스
@@ -161,7 +162,7 @@ export abstract class AjaxAbstract {
   }
 
   // GET용: URL에 데이터를 쿼리 스트링으로 추가합니다.
-  protected getUrlWithData(url: string, method:string, data: any): string {
+  protected getUrlWithData(url: string, method: string, data: any): string {
     if (!this.isBodylessMethod(method)) return url;
     if (!data) return url;
     let qs: string;
@@ -192,7 +193,7 @@ export abstract class AjaxAbstract {
 
   private formDataHasFile(data: FormData): boolean {
     let found = false;
-    data.forEach(value => { if (typeof value !== "string") found = true; });
+    data.forEach((value) => { if (typeof value !== "string") found = true; });
     return found;
   }
 
@@ -264,7 +265,7 @@ export abstract class AjaxAbstract {
         return;
       }
       // 파일이 든 일반 객체·객체 배열은 JSON 으로 직렬화하면 파일이 사라지므로 key[child] 형태로 펼친다
-      if (isArray(value) ? value.some(v => v !== null && typeof v === "object" && !this.isFileLike(v) && this.containsFile(v)) : isObject(value) && !this.isFileLike(value) && this.containsFile(value)) {
+      if (isArray(value) ? value.some((v) => v !== null && typeof v === "object" && !this.isFileLike(v) && this.containsFile(v)) : isObject(value) && !this.isFileLike(value) && this.containsFile(value)) {
         for (const k of Object.keys(value)) appendValue(`${key}[${k}]`, value[k]);
         return;
       }
@@ -308,5 +309,4 @@ export abstract class AjaxAbstract {
 
     return form;
   }
-  
 }
